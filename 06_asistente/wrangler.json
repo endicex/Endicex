@@ -23,7 +23,7 @@
     }
   ],
   "vars": {
-    "AI_ENABLED": "false",
+    "AI_ENABLED": "true",
     "AI_MODEL": "@cf/mistralai/mistral-small-3.1-24b-instruct",
     "DAILY_LIMIT": "60",
     "CLIENT_LIMIT": "8"
