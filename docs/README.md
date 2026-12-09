@@ -1,5 +1,9 @@
 # ENDICEX · Web interactiva
 
+**[Diccionario de datos y metadatos](../05_metadatos/README.md)** · [Explorador interactivo](https://endicex.github.io/Endicex/#diccionario-datos).
+La sección se genera a partir de las 53 fichas de metadatos; `data-dictionary.js` controla búsqueda y filtros, `data-dictionary.css` los estilos y `data-dictionary.json`/`.csv` son las copias descargables. Mantenerlas sincronizadas con `05_metadatos/`.
+
+
 La carpeta `docs/` contiene la web estática de ENDICEX. La guía de usuario se encuentra en la sección `#guia-usuario` de `index.html`.
 
 ## FAQ documental

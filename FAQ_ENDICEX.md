@@ -1,5 +1,8 @@
 # ENDICEX · Preguntas frecuentes y guía de reproducibilidad
 
+**[Diccionario de datos y metadatos](05_metadatos/README.md)** · [Explorador interactivo](https://endicex.github.io/Endicex/#diccionario-datos).
+
+
 Ciencia de datos aplicada a la fiscalización de entidades locales.
 
 Esta guía permite localizar los archivos necesarios, ejecutar los notebooks en el orden adecuado y contrastar los resultados con los publicados. Está dirigida a profesionales del control externo, investigadores y usuarios interesados en reproducir o adaptar el análisis.

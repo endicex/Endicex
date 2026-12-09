@@ -1,5 +1,8 @@
 # ENDICEX · Notebooks
 
+**[Diccionario de datos y metadatos](../05_metadatos/README.md)** · [Explorador interactivo](https://endicex.github.io/Endicex/#diccionario-datos).
+
+
 [FAQ y guía de usuario](../FAQ_ENDICEX.md) · [Catálogo de datasets](../01_datos/) · [Pipeline detallado](../ENDICEX_PIPELINE.md)
 
 **Ruta principal: notebooks 2, 3 y 4.** El notebook 1 es demostrativo. EDA y cartografía son complementarios. Se recomienda Google Colab; la ejecución local puede exigir adaptar la gestión de archivos y dependencias.

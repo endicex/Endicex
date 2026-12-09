@@ -1,5 +1,8 @@
 # ENDICEX
 
+**[Diccionario de datos y metadatos](05_metadatos/README.md)** · [Explorador interactivo](https://endicex.github.io/Endicex/#diccionario-datos).
+
+
 ### Ciencia de datos aplicada a la fiscalización de entidades locales
 
 **ENDICEX** es un proyecto de investigación aplicada que explora cómo la integración de fuentes de datos y las técnicas de análisis multivariante pueden contribuir a identificar **perfiles diferenciados de entidades locales** y apoyar la **planificación de la fiscalización pública basada en riesgos**.

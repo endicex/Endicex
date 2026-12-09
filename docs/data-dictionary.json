@@ -1,0 +1,1548 @@
+{
+  "version": "1.0",
+  "fecha": "2026-12-09",
+  "alcance": "Diccionario de las hojas principales de resultados y auditoría de imputación; no incluye todos los campos auxiliares de muestreo.",
+  "referencia_commit": "ae84362d7d6521458c03d8aca73ae1aa2d55629a",
+  "fuentes_institucionales": {
+    "sociales": "INE · ADRH 2024 (referencia del notebook)",
+    "poblacion": "Padrón 2025, INE",
+    "financieras": "PICEX / IDECAL / Eustat, según entidad",
+    "ine_padron": "https://www.ine.es/jaxiT3/Tabla.htm?t=29005",
+    "ine_adrh": "https://www.ine.es/servergis2/rest/services/ws/ADRH_atlas_de_distribucion_de_renta_de_los_hogares/MapServer/0"
+  },
+  "controles": {
+    "entidades": 111,
+    "clasificadas": 101,
+    "excluidas": 10,
+    "imputaciones": 8,
+    "semilla": 42,
+    "n_init": 50,
+    "k": 5,
+    "grupos": {
+      "K1": 13,
+      "K2": 48,
+      "K3": 32,
+      "K4": 4,
+      "K5": 4
+    },
+    "silueta_media_k5": 0.4047,
+    "alerta_gasto": "Diferencia relativa >10 % cuando cuentas 24=1 y ambos gastos por habitante positivos."
+  },
+  "variables": [
+    {
+      "campo": "numero",
+      "nombre": "Número de registro",
+      "dimension": "Identificación territorial",
+      "tipo": "Entero",
+      "unidad": "—",
+      "periodo": "Muestra",
+      "definicion": "Identificador ordinal del registro en el libro.",
+      "funcion": "Organización de la base",
+      "tratamiento": "No interviene en PCA ni K-means.",
+      "dominio_o_control": "No usar como clave estable entre versiones.",
+      "cobertura": 111,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_Muestra_111_Cobertura_Provincial_Total.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Muestra_111_Cobertura_Provincial_Total.xlsx"
+        },
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "codigo_ine",
+      "nombre": "Código INE",
+      "dimension": "Identificación territorial",
+      "tipo": "Texto",
+      "unidad": "5 dígitos",
+      "periodo": "Padrón 2025",
+      "definicion": "Código oficial de identificación territorial de la entidad.",
+      "funcion": "Clave de cruce y trazabilidad",
+      "tratamiento": "Conservar ceros iniciales; normalización a cinco dígitos.",
+      "dominio_o_control": "111 códigos únicos; potencial identificativo. No es anónimo.",
+      "cobertura": 111,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "02_notebooks/ENDICEX_INE_API_MUESTREO_111_GH_vd_revisado.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_INE_API_MUESTREO_111_GH_vd_revisado.ipynb"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        },
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "id_aleatorio",
+      "nombre": "Identificador seudonimizado",
+      "dimension": "Identificación territorial",
+      "tipo": "Texto",
+      "unidad": "—",
+      "periodo": "Versión del dataset",
+      "definicion": "Identificador alternativo de la entidad.",
+      "funcion": "Identificación en archivos y visualización",
+      "tratamiento": "No asumir estabilidad entre distintas versiones; no equivale a anonimización.",
+      "dominio_o_control": "Único en la base; el JSON web utiliza id; no se ha verificado equivalencia literal entre versiones.",
+      "cobertura": 111,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        },
+        {
+          "archivo": "ENDICEX_PIPELINE.md",
+          "url": "https://github.com/endicex/Endicex/blob/main/ENDICEX_PIPELINE.md"
+        }
+      ],
+      "campo_web": "id",
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "provincia",
+      "nombre": "Provincia",
+      "dimension": "Identificación territorial",
+      "tipo": "Categórico nominal",
+      "unidad": "—",
+      "periodo": "Muestra",
+      "definicion": "Provincia de pertenencia territorial.",
+      "funcion": "Filtro y contexto descriptivo",
+      "tratamiento": "No se incorpora al modelo.",
+      "dominio_o_control": "Categoría territorial.",
+      "cobertura": 111,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_Muestra_111_Cobertura_Provincial_Total.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Muestra_111_Cobertura_Provincial_Total.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_INE_API_MUESTREO_111_GH_vd_revisado.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_INE_API_MUESTREO_111_GH_vd_revisado.ipynb"
+        }
+      ],
+      "campo_web": "provincia",
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "comunidad",
+      "nombre": "Comunidad o ciudad autónoma",
+      "dimension": "Identificación territorial",
+      "tipo": "Categórico nominal",
+      "unidad": "—",
+      "periodo": "Muestra",
+      "definicion": "Comunidad autónoma o ciudad autónoma de referencia.",
+      "funcion": "Filtro y contexto descriptivo",
+      "tratamiento": "No interviene como eje del modelo.",
+      "dominio_o_control": "Categoría territorial.",
+      "cobertura": 111,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_Muestra_111_Cobertura_Provincial_Total.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Muestra_111_Cobertura_Provincial_Total.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_INE_API_MUESTREO_111_GH_vd_revisado.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_INE_API_MUESTREO_111_GH_vd_revisado.ipynb"
+        }
+      ],
+      "campo_web": "comunidad",
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "tipo_entidad",
+      "nombre": "Tipo de entidad",
+      "dimension": "Identificación territorial",
+      "tipo": "Categórico nominal",
+      "unidad": "—",
+      "periodo": "Muestra",
+      "definicion": "Clasificación institucional de la entidad.",
+      "funcion": "Contexto y selección de donantes",
+      "tratamiento": "Ceuta y Melilla no son donantes de imputación; participan en el modelo si cumplen criterios.",
+      "dominio_o_control": "Ayuntamiento (109); Ciudad autónoma (2).",
+      "cobertura": 111,
+      "estado_metadato": "Codificación contrastada en Excel publicado",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_Muestra_111_Cobertura_Provincial_Total.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Muestra_111_Cobertura_Provincial_Total.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_Imputacion_mediana. GH.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        }
+      ],
+      "campo_web": "tipo",
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "poblacion",
+      "nombre": "Población",
+      "dimension": "Identificación territorial",
+      "tipo": "Entero",
+      "unidad": "Habitantes",
+      "periodo": "Padrón 2025",
+      "definicion": "Población municipal del Padrón utilizada para muestreo y estratificación.",
+      "funcion": "Estratificación y control de ratios",
+      "tratamiento": "Debe ser positiva; control de gasto por habitante.",
+      "dominio_o_control": "No interviene directamente en PCA ni K-means.",
+      "cobertura": 111,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "02_notebooks/ENDICEX_INE_API_MUESTREO_111_GH_vd_revisado.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_INE_API_MUESTREO_111_GH_vd_revisado.ipynb"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        }
+      ],
+      "campo_web": "poblacion",
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "estrato",
+      "nombre": "Estrato poblacional",
+      "dimension": "Identificación territorial",
+      "tipo": "Categórico ordinal",
+      "unidad": "Habitantes",
+      "periodo": "Padrón 2025",
+      "definicion": "Categoría de población de la muestra.",
+      "funcion": "Muestreo, EDA e imputación",
+      "tratamiento": "Clasificación en cuatro estratos metodológicos.",
+      "dominio_o_control": "<5.000; 5.000–19.999; 20.000–99.999; 100.000 o más. El primer estrato se condiciona por el umbral de selección.",
+      "cobertura": 111,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "02_notebooks/ENDICEX_INE_API_MUESTREO_111_GH_vd_revisado.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_INE_API_MUESTREO_111_GH_vd_revisado.ipynb"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_Imputacion_mediana. GH.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb"
+        },
+        {
+          "archivo": "02_notebooks/analisis_exploratorio/ENDICEX_EDA_4_Bloques_Colab.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/analisis_exploratorio/ENDICEX_EDA_4_Bloques_Colab.ipynb"
+        }
+      ],
+      "campo_web": "estrato",
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "GASTO MUNICIPAL",
+      "nombre": "Gasto municipal",
+      "dimension": "Económico-financiera",
+      "tipo": "Numérico",
+      "unidad": "EUR",
+      "periodo": "Cuentas 2024",
+      "definicion": "Importe de gasto registrado en la base; fuente institucional según entidad.",
+      "funcion": "EDA y control de coherencia",
+      "tratamiento": "Escala logarítmica en determinadas figuras; comparación de GTO HAB con gasto / población (alerta si diferencia relativa >10 %, bajo condiciones del notebook).",
+      "dominio_o_control": "101 con rendición; no interpretar ceros de no rendición como gasto real. Concepto contable exacto y perímetro por confirmar.",
+      "cobertura": 101,
+      "estado_metadato": "Definición documental pendiente de completar",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        },
+        {
+          "archivo": "02_notebooks/analisis_exploratorio/ENDICEX_EDA_4_Bloques_Colab.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/analisis_exploratorio/ENDICEX_EDA_4_Bloques_Colab.ipynb"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "GTO HAB",
+      "nombre": "Gasto por habitante",
+      "dimension": "Económico-financiera",
+      "tipo": "Numérico",
+      "unidad": "EUR/hab.",
+      "periodo": "Cuentas 2024",
+      "definicion": "Gasto expresado por habitante, incorporado desde las fuentes institucionales.",
+      "funcion": "Variable activa PCA financiero",
+      "tratamiento": "Desviación absoluta respecto de mediana, dividida por IQR; posterior StandardScaler.",
+      "dominio_o_control": "No imputado por notebook 2. Denominador y concepto contable exactos por confirmar; alerta de conciliación no modifica el dato.",
+      "cobertura": 101,
+      "estado_metadato": "Definición documental pendiente de completar",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_Imputacion_mediana. GH.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        },
+        {
+          "archivo": "02_notebooks/analisis_exploratorio/ENDICEX_EDA_4_Bloques_Colab.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/analisis_exploratorio/ENDICEX_EDA_4_Bloques_Colab.ipynb"
+        }
+      ],
+      "campo_web": "gasto_hab",
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "END HAB",
+      "nombre": "Endeudamiento por habitante",
+      "dimension": "Económico-financiera",
+      "tipo": "Numérico (marca MEDIANA en entrada)",
+      "unidad": "EUR/hab.",
+      "periodo": "Cuentas 2024",
+      "definicion": "Endeudamiento por habitante incorporado desde fuentes institucionales.",
+      "funcion": "Variable activa PCA financiero",
+      "tratamiento": "Ocho marcas MEDIANA sustituidas por mediana no ponderada de donantes del estrato (ayuntamientos con cuentas 2024 y valor observado válido), redondeada a dos decimales. PCA: max(0,R(x)).",
+      "dominio_o_control": "101 con rendición; 8 valores imputados. Un cero observado no equivale a ausencia. Concepto de deuda y perímetro exactos por confirmar.",
+      "cobertura": 101,
+      "estado_metadato": "Definición documental pendiente de completar",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx"
+        },
+        {
+          "archivo": "01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_Imputacion_mediana. GH.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        },
+        {
+          "archivo": "02_notebooks/analisis_exploratorio/ENDICEX_EDA_4_Bloques_Colab.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/analisis_exploratorio/ENDICEX_EDA_4_Bloques_Colab.ipynb"
+        }
+      ],
+      "campo_web": "deuda_hab",
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "INV POR HAB",
+      "nombre": "Inversión por habitante",
+      "dimension": "Económico-financiera",
+      "tipo": "Numérico",
+      "unidad": "EUR/hab.",
+      "periodo": "Cuentas 2024",
+      "definicion": "Inversión municipal expresada por habitante, incorporada desde fuentes institucionales.",
+      "funcion": "Variable activa PCA financiero",
+      "tratamiento": "Desviación absoluta respecto de la mediana, escalada por IQR; posterior StandardScaler.",
+      "dominio_o_control": "No imputado por notebook 2. Definición contable, denominador y perímetro exactos por confirmar.",
+      "cobertura": 101,
+      "estado_metadato": "Definición documental pendiente de completar",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_Imputacion_mediana. GH.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        },
+        {
+          "archivo": "02_notebooks/analisis_exploratorio/ENDICEX_EDA_4_Bloques_Colab.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/analisis_exploratorio/ENDICEX_EDA_4_Bloques_Colab.ipynb"
+        }
+      ],
+      "campo_web": "inversion_hab",
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "falta rendición",
+      "nombre": "Indicador de falta de rendición",
+      "dimension": "Rendición y selección",
+      "tipo": "Numérico discreto",
+      "unidad": "Índice",
+      "periodo": "2023–2024",
+      "definicion": "Indicador descriptivo del estado de rendición en ambos ejercicios.",
+      "funcion": "Caracterización y control",
+      "tratamiento": "Codificación contrastada con Estado de rendición y ambos indicadores anuales.",
+      "dominio_o_control": "0 = ambos rendidos (100); 0,5 = solo uno rendido (5); 1 = ninguno rendido (6). No es eje de K-means.",
+      "cobertura": 111,
+      "estado_metadato": "Codificación contrastada en Excel publicado",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx"
+        },
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "cuentas 24",
+      "nombre": "Rendición 2024",
+      "dimension": "Rendición y selección",
+      "tipo": "Binario",
+      "unidad": "0/1",
+      "periodo": "2024",
+      "definicion": "Disponibilidad de cuentas rendidas en el corte utilizado.",
+      "funcion": "Elegibilidad de PCA financiero y K-means",
+      "tratamiento": "1 = rendida; 0 = no rendida. No se imputan los indicadores financieros de las diez entidades sin rendición.",
+      "dominio_o_control": "101 rendidas y 10 no rendidas; no es una verificación del estado actual.",
+      "cobertura": 111,
+      "estado_metadato": "Codificación contrastada en Excel publicado",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx"
+        },
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "Cuentas 23",
+      "nombre": "Rendición 2023",
+      "dimension": "Rendición y selección",
+      "tipo": "Binario",
+      "unidad": "0/1",
+      "periodo": "2023",
+      "definicion": "Disponibilidad de cuentas rendidas en el corte utilizado.",
+      "funcion": "Descriptor de rendición",
+      "tratamiento": "1 = rendida; 0 = no rendida.",
+      "dominio_o_control": "104 rendidas y 7 no rendidas; no es un eje del modelo.",
+      "cobertura": 111,
+      "estado_metadato": "Codificación contrastada en Excel publicado",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx"
+        },
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "inclusion_forzosa",
+      "nombre": "Inclusión forzosa",
+      "dimension": "Rendición y selección",
+      "tipo": "Categórico; sin datos en salida",
+      "unidad": "—",
+      "periodo": "Selección",
+      "definicion": "Campo de trazabilidad de la selección de entidades.",
+      "funcion": "Documentación muestral",
+      "tratamiento": "Presente en la muestra demostrativa y base mixta; ausente en la hoja Muestra_111 imputada y vacío en la salida final.",
+      "dominio_o_control": "111 vacíos en Base_111; no inferir valores ni utilizarlo para segmentar.",
+      "cobertura": 0,
+      "estado_metadato": "Codificación contrastada en Excel publicado",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_Muestra_111_Cobertura_Provincial_Total.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Muestra_111_Cobertura_Provincial_Total.xlsx"
+        },
+        {
+          "archivo": "01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx"
+        },
+        {
+          "archivo": "01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+        },
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "requiere_fuente_institucional_especifica",
+      "nombre": "Requiere fuente institucional específica",
+      "dimension": "Rendición y selección",
+      "tipo": "Categórico; sin datos en salida",
+      "unidad": "—",
+      "periodo": "Selección",
+      "definicion": "Campo de trazabilidad relativo a necesidades de fuente institucional específica.",
+      "funcion": "Documentación muestral",
+      "tratamiento": "Presente en la muestra demostrativa y base mixta; ausente en la hoja imputada y vacío en la salida final.",
+      "dominio_o_control": "111 vacíos en Base_111; no completar por inferencia.",
+      "cobertura": 0,
+      "estado_metadato": "Codificación contrastada en Excel publicado",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_Muestra_111_Cobertura_Provincial_Total.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Muestra_111_Cobertura_Provincial_Total.xlsx"
+        },
+        {
+          "archivo": "01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx"
+        },
+        {
+          "archivo": "01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+        },
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "renta_media_persona",
+      "nombre": "Renta neta media por persona",
+      "dimension": "Socioeconómica",
+      "tipo": "Numérico",
+      "unidad": "EUR/persona",
+      "periodo": "ADRH 2024",
+      "definicion": "Renta neta media por persona de la población de referencia.",
+      "funcion": "Variable activa PCA social",
+      "tratamiento": "Inversión del signo, tipificación robusta (mediana/IQR); PCA social orientado hacia mayor pobreza.",
+      "dominio_o_control": "111 entidades; campo fuente dato1 según notebook; verificar año de renta efectivo y metodología INE.",
+      "cobertura": 111,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "02_notebooks/ENDICEX_INE_API_MUESTREO_111_GH_vd_revisado.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_INE_API_MUESTREO_111_GH_vd_revisado.ipynb"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        },
+        {
+          "archivo": "02_notebooks/analisis_exploratorio/ENDICEX_EDA_4_Bloques_Colab.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/analisis_exploratorio/ENDICEX_EDA_4_Bloques_Colab.ipynb"
+        }
+      ],
+      "campo_web": "renta",
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "gini",
+      "nombre": "Índice de Gini",
+      "dimension": "Socioeconómica",
+      "tipo": "Numérico",
+      "unidad": "Índice 0–100",
+      "periodo": "ADRH 2024",
+      "definicion": "Medida de desigualdad de renta; mayor valor indica mayor desigualdad.",
+      "funcion": "Descriptor EDA y perfiles; no variable activa del PCA ni K-means",
+      "tratamiento": "Sin transformación para el PCA; análisis descriptivo.",
+      "dominio_o_control": "Dominio conceptual 0–100; dato9 según notebook.",
+      "cobertura": 111,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "02_notebooks/ENDICEX_INE_API_MUESTREO_111_GH_vd_revisado.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_INE_API_MUESTREO_111_GH_vd_revisado.ipynb"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        },
+        {
+          "archivo": "02_notebooks/analisis_exploratorio/ENDICEX_EDA_4_Bloques_Colab.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/analisis_exploratorio/ENDICEX_EDA_4_Bloques_Colab.ipynb"
+        }
+      ],
+      "campo_web": "gini",
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "pobreza_total_60",
+      "nombre": "Pobreza relativa total",
+      "dimension": "Socioeconómica",
+      "tipo": "Numérico",
+      "unidad": "%",
+      "periodo": "ADRH 2024",
+      "definicion": "Porcentaje de población por debajo del umbral del 60 % de la mediana de renta definido por la fuente.",
+      "funcion": "Variable activa PCA social",
+      "tratamiento": "Tipificación robusta (mediana/IQR); orientación de CP1 positiva hacia pobreza.",
+      "dominio_o_control": "Dominio 0–100; dato4 según notebook; verificar referencia exacta del umbral INE.",
+      "cobertura": 111,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "02_notebooks/ENDICEX_INE_API_MUESTREO_111_GH_vd_revisado.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_INE_API_MUESTREO_111_GH_vd_revisado.ipynb"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        },
+        {
+          "archivo": "02_notebooks/analisis_exploratorio/ENDICEX_EDA_4_Bloques_Colab.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/analisis_exploratorio/ENDICEX_EDA_4_Bloques_Colab.ipynb"
+        }
+      ],
+      "campo_web": "pobreza",
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "Estado de rendición",
+      "nombre": "Estado de rendición",
+      "dimension": "Rendición y selección",
+      "tipo": "Categórico nominal",
+      "unidad": "—",
+      "periodo": "2023–2024",
+      "definicion": "Categoría combinada de los estados anuales de rendición.",
+      "funcion": "Descriptor",
+      "tratamiento": "Derivado de cuentas 23 y 24.",
+      "dominio_o_control": "Ambas cuentas rendidas (100); Sin rendición 2023 y 2024 (6); Solo cuenta 2023 (rendición parcial) (4); Solo cuenta 2024 (rendición parcial) (1).",
+      "cobertura": 111,
+      "estado_metadato": "Codificación contrastada en Excel publicado",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "Incidencia en rendición",
+      "nombre": "Incidencia en rendición",
+      "dimension": "Rendición y selección",
+      "tipo": "Categórico binario",
+      "unidad": "Sí/No",
+      "periodo": "2023–2024",
+      "definicion": "Identifica que no se han rendido ambas cuentas en el corte de referencia.",
+      "funcion": "Descriptor",
+      "tratamiento": "Sí si falta al menos un ejercicio; No si se rindieron ambos.",
+      "dominio_o_control": "Sí=11; No=100. No acredita irregularidades por sí mismo.",
+      "cobertura": 111,
+      "estado_metadato": "Codificación contrastada en Excel publicado",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "Participa en clustering 3D",
+      "nombre": "Participación en clustering 3D",
+      "dimension": "Rendición y selección",
+      "tipo": "Categórico binario",
+      "unidad": "Sí/No",
+      "periodo": "Modelo publicado",
+      "definicion": "Marca de inclusión en la matriz tridimensional del análisis.",
+      "funcion": "Elegibilidad",
+      "tratamiento": "Cuentas 2024 rendidas e indicadores financieros completos, no negativos y válidos.",
+      "dominio_o_control": "Sí=101; No=10.",
+      "cobertura": 111,
+      "estado_metadato": "Codificación contrastada en Excel publicado",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "PC1 social (bruto)",
+      "nombre": "Primera componente social bruta",
+      "dimension": "Componentes principales",
+      "tipo": "Numérico",
+      "unidad": "Adimensional",
+      "periodo": "Modelo publicado",
+      "definicion": "Primera puntuación del PCA de pobreza y renta invertida, tipificadas robustamente.",
+      "funcion": "Síntesis de vulnerabilidad socioeconómica relativa",
+      "tratamiento": "PCA con dos variables; signo orientado para correlación positiva con pobreza.",
+      "dominio_o_control": "111 entidades; no es una probabilidad ni un índice de desempeño.",
+      "cobertura": 111,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        },
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "PC1 social tipificado",
+      "nombre": "Primera componente social tipificada (PCS1)",
+      "dimension": "Componentes principales",
+      "tipo": "Numérico",
+      "unidad": "Adimensional",
+      "periodo": "Modelo publicado",
+      "definicion": "PC1 social estandarizada con media y desviación de las 101 entidades aptas.",
+      "funcion": "Primer eje de X",
+      "tratamiento": "StandardScaler ajustado sobre aptas; aplicado a las 111.",
+      "dominio_o_control": "111 puntuaciones sociales; 101 se incorporan a K-means.",
+      "cobertura": 111,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        },
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        }
+      ],
+      "campo_web": "pc_social",
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "Alerta deuda alta (IQR)",
+      "nombre": "Desviación superior de deuda",
+      "dimension": "Ingeniería de características",
+      "tipo": "Numérico",
+      "unidad": "Adimensional",
+      "periodo": "Modelo publicado",
+      "definicion": "Característica financiera que mide desviación positiva respecto de la mediana de deuda por habitante.",
+      "funcion": "Entrada PCA financiero",
+      "tratamiento": "max(0,R(END HAB)); R(x)=(x-mediana)/IQR.",
+      "dominio_o_control": "No negativa; cero también puede indicar deuda igual o inferior a la mediana. No es alerta acreditada de auditoría.",
+      "cobertura": 101,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        },
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "Atipicidad gasto (IQR)",
+      "nombre": "Atipicidad del gasto",
+      "dimension": "Ingeniería de características",
+      "tipo": "Numérico",
+      "unidad": "Adimensional",
+      "periodo": "Modelo publicado",
+      "definicion": "Magnitud de la desviación del gasto por habitante respecto de la mediana.",
+      "funcion": "Entrada PCA financiero",
+      "tratamiento": "abs(R(GTO HAB)).",
+      "dominio_o_control": "No negativa; no distingue dirección del gasto ni mide eficiencia.",
+      "cobertura": 101,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        },
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "Atipicidad inversion (IQR)",
+      "nombre": "Atipicidad de la inversión",
+      "dimension": "Ingeniería de características",
+      "tipo": "Numérico",
+      "unidad": "Adimensional",
+      "periodo": "Modelo publicado",
+      "definicion": "Magnitud de la desviación de la inversión por habitante respecto de la mediana.",
+      "funcion": "Entrada PCA financiero",
+      "tratamiento": "abs(R(INV POR HAB)).",
+      "dominio_o_control": "No negativa; no distingue dirección ni mide calidad de inversión.",
+      "cobertura": 101,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        },
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "PC1 financiero (bruto)",
+      "nombre": "Primera componente financiera bruta",
+      "dimension": "Componentes principales",
+      "tipo": "Numérico",
+      "unidad": "Adimensional",
+      "periodo": "Modelo publicado",
+      "definicion": "Primera puntuación del PCA sobre tres características financieras estandarizadas.",
+      "funcion": "Síntesis financiera",
+      "tratamiento": "Signo orientado hacia carga positiva de atipicidad de gasto.",
+      "dominio_o_control": "Solo entidades aptas; no equivale a un indicador univariante.",
+      "cobertura": 101,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        },
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "PC2 financiero (bruto)",
+      "nombre": "Segunda componente financiera bruta",
+      "dimension": "Componentes principales",
+      "tipo": "Numérico",
+      "unidad": "Adimensional",
+      "periodo": "Modelo publicado",
+      "definicion": "Segunda puntuación del PCA financiero.",
+      "funcion": "Síntesis financiera",
+      "tratamiento": "Signo orientado hacia carga positiva de endeudamiento elevado.",
+      "dominio_o_control": "Solo entidades aptas; no equivale a un indicador univariante.",
+      "cobertura": 101,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        },
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "PC1 financiero ponderado",
+      "nombre": "Primera componente financiera ponderada (PCF1)",
+      "dimension": "Componentes principales",
+      "tipo": "Numérico",
+      "unidad": "Adimensional",
+      "periodo": "Modelo publicado",
+      "definicion": "PC1 financiera reestandarizada y ponderada.",
+      "funcion": "Segundo eje de X",
+      "tratamiento": "StandardScaler de PC1 financiera / sqrt(2).",
+      "dominio_o_control": "Solo 101 aptas; el factor equilibra la varianza agregada del bloque financiero con el social.",
+      "cobertura": 101,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        },
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        }
+      ],
+      "campo_web": "pc_fin1",
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "PC2 financiero ponderado",
+      "nombre": "Segunda componente financiera ponderada (PCF2)",
+      "dimension": "Componentes principales",
+      "tipo": "Numérico",
+      "unidad": "Adimensional",
+      "periodo": "Modelo publicado",
+      "definicion": "PC2 financiera reestandarizada y ponderada.",
+      "funcion": "Tercer eje de X",
+      "tratamiento": "StandardScaler de PC2 financiera / sqrt(2).",
+      "dominio_o_control": "Solo 101 aptas; no se calcula para las no clasificadas.",
+      "cobertura": 101,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        },
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        }
+      ],
+      "campo_web": "pc_fin2",
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "Cluster K-means K5",
+      "nombre": "Conglomerado K-means",
+      "dimension": "Conglomerados y diagnóstico",
+      "tipo": "Categórico nominal",
+      "unidad": "K1–K5",
+      "periodo": "Modelo publicado",
+      "definicion": "Perfil asignado según K-means sobre X tridimensional.",
+      "funcion": "Resultado principal",
+      "tratamiento": "K=5, semilla 42, n_init=50, max_iter=500 en diagnóstico; etiquetas finales remapeadas.",
+      "dominio_o_control": "K1=13; K2=48; K3=32; K4=4; K5=4; 10 sin asignación. No es ranking.",
+      "cobertura": 101,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        },
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        }
+      ],
+      "campo_web": "cluster",
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "Distancia euclidea centroide 3D",
+      "nombre": "Distancia al centroide",
+      "dimension": "Conglomerados y diagnóstico",
+      "tipo": "Numérico",
+      "unidad": "Adimensional",
+      "periodo": "Modelo publicado",
+      "definicion": "Distancia euclídea entre la observación y el centroide de su grupo en X.",
+      "funcion": "Diagnóstico de centralidad",
+      "tratamiento": "Norma euclídea de x_i menos centroide del grupo.",
+      "dominio_o_control": "No negativa; depende del escalado; no mide riesgo ni desempeño.",
+      "cobertura": 101,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        },
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        }
+      ],
+      "campo_web": "distancia",
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "Silueta individual K5",
+      "nombre": "Coeficiente de silueta individual",
+      "dimension": "Conglomerados y diagnóstico",
+      "tipo": "Numérico",
+      "unidad": "Índice −1 a 1",
+      "periodo": "Modelo publicado",
+      "definicion": "Compara distancia media intragrupo a(i) y menor distancia media a otro grupo b(i).",
+      "funcion": "Diagnóstico de separación y cohesión",
+      "tratamiento": "s(i)=(b(i)−a(i))/max(a(i),b(i)); calculado sobre X y etiquetas K=5.",
+      "dominio_o_control": "Rango [−1,1]; no mide calidad de gestión.",
+      "cobertura": 101,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        },
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        }
+      ],
+      "campo_web": "silueta",
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "Situacion analitica",
+      "nombre": "Situación analítica",
+      "dimension": "Rendición y selección",
+      "tipo": "Categórico nominal",
+      "unidad": "—",
+      "periodo": "Modelo publicado",
+      "definicion": "Estado final de inclusión en la segmentación.",
+      "funcion": "Descriptor de resultado",
+      "tratamiento": "Asignado según presencia de etiqueta K5.",
+      "dominio_o_control": "Clasificada en K-means (K=5): 101; No participa en K-means: 10.",
+      "cobertura": 111,
+      "estado_metadato": "Codificación contrastada en Excel publicado",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Base_111 / 101_municipios"
+    },
+    {
+      "campo": "Cluster K-means K5",
+      "nombre": "Identificador del perfil",
+      "dimension": "Resumen de perfiles",
+      "tipo": "Categórico",
+      "unidad": "K1–K5",
+      "periodo": "Modelo publicado",
+      "definicion": "Etiqueta nominal del conglomerado.",
+      "funcion": "Resumen agregado por conglomerado",
+      "tratamiento": "Agregación por Cluster K-means K5 sobre 101_municipios.",
+      "dominio_o_control": "Cinco filas; no extrapolar; K4 y K5 solo tienen cuatro entidades.",
+      "cobertura": 5,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        }
+      ],
+      "campo_web": "cluster",
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Resumen"
+    },
+    {
+      "campo": "Entidades",
+      "nombre": "Número de entidades",
+      "dimension": "Resumen de perfiles",
+      "tipo": "Entero",
+      "unidad": "Entidades",
+      "periodo": "Modelo publicado",
+      "definicion": "Recuento de entidades clasificadas en cada grupo.",
+      "funcion": "Resumen agregado por conglomerado",
+      "tratamiento": "Agregación por Cluster K-means K5 sobre 101_municipios.",
+      "dominio_o_control": "Cinco filas; no extrapolar; K4 y K5 solo tienen cuatro entidades.",
+      "cobertura": 5,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        }
+      ],
+      "campo_web": "n",
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Resumen"
+    },
+    {
+      "campo": "Silueta_media",
+      "nombre": "Silueta media",
+      "dimension": "Resumen de perfiles",
+      "tipo": "Numérico",
+      "unidad": "Índice −1 a 1",
+      "periodo": "Modelo publicado",
+      "definicion": "Media aritmética de las siluetas individuales del grupo.",
+      "funcion": "Resumen agregado por conglomerado",
+      "tratamiento": "Agregación por Cluster K-means K5 sobre 101_municipios.",
+      "dominio_o_control": "Cinco filas; no extrapolar; K4 y K5 solo tienen cuatro entidades.",
+      "cobertura": 5,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        }
+      ],
+      "campo_web": "silueta_media",
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Resumen"
+    },
+    {
+      "campo": "Distancia_media_centroide",
+      "nombre": "Distancia media al centroide",
+      "dimension": "Resumen de perfiles",
+      "tipo": "Numérico",
+      "unidad": "Adimensional",
+      "periodo": "Modelo publicado",
+      "definicion": "Media de las distancias euclídeas individuales del grupo.",
+      "funcion": "Resumen agregado por conglomerado",
+      "tratamiento": "Agregación por Cluster K-means K5 sobre 101_municipios.",
+      "dominio_o_control": "Cinco filas; no extrapolar; K4 y K5 solo tienen cuatro entidades.",
+      "cobertura": 5,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        }
+      ],
+      "campo_web": "distancia_media",
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Resumen"
+    },
+    {
+      "campo": "PC1_social_medio",
+      "nombre": "Media PCS1",
+      "dimension": "Resumen de perfiles",
+      "tipo": "Numérico",
+      "unidad": "Adimensional",
+      "periodo": "Modelo publicado",
+      "definicion": "Media de PC1 social tipificado del grupo; coordenada de su centroide.",
+      "funcion": "Resumen agregado por conglomerado",
+      "tratamiento": "Agregación por Cluster K-means K5 sobre 101_municipios.",
+      "dominio_o_control": "Cinco filas; no extrapolar; K4 y K5 solo tienen cuatro entidades.",
+      "cobertura": 5,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        }
+      ],
+      "campo_web": "pc_social_medio",
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Resumen"
+    },
+    {
+      "campo": "PC1_financiero_medio",
+      "nombre": "Media PCF1",
+      "dimension": "Resumen de perfiles",
+      "tipo": "Numérico",
+      "unidad": "Adimensional",
+      "periodo": "Modelo publicado",
+      "definicion": "Media de PC1 financiero ponderado del grupo; coordenada de su centroide.",
+      "funcion": "Resumen agregado por conglomerado",
+      "tratamiento": "Agregación por Cluster K-means K5 sobre 101_municipios.",
+      "dominio_o_control": "Cinco filas; no extrapolar; K4 y K5 solo tienen cuatro entidades.",
+      "cobertura": 5,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        }
+      ],
+      "campo_web": "pc_fin1_medio",
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Resumen"
+    },
+    {
+      "campo": "PC2_financiero_medio",
+      "nombre": "Media PCF2",
+      "dimension": "Resumen de perfiles",
+      "tipo": "Numérico",
+      "unidad": "Adimensional",
+      "periodo": "Modelo publicado",
+      "definicion": "Media de PC2 financiero ponderado del grupo; coordenada de su centroide.",
+      "funcion": "Resumen agregado por conglomerado",
+      "tratamiento": "Agregación por Cluster K-means K5 sobre 101_municipios.",
+      "dominio_o_control": "Cinco filas; no extrapolar; K4 y K5 solo tienen cuatro entidades.",
+      "cobertura": 5,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+        }
+      ],
+      "campo_web": "pc_fin2_medio",
+      "archivo": "01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+      "hojas": "Resumen"
+    },
+    {
+      "campo": "codigo_ine",
+      "nombre": "Código INE de auditoría",
+      "dimension": "Auditoría de imputación",
+      "tipo": "Texto",
+      "unidad": "5 dígitos",
+      "periodo": "Imputación publicada",
+      "definicion": "Código de la entidad imputada o donante.",
+      "funcion": "Trazabilidad de END HAB",
+      "tratamiento": "Generado o conservado por notebook de imputación.",
+      "dominio_o_control": "Consultar solo en contexto de trazabilidad; evitar difundir identificadores o cruces individuales.",
+      "cobertura": null,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_Imputacion_mediana. GH.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+      "hojas": "Auditoria_END_HAB / Detalle_Donantes"
+    },
+    {
+      "campo": "id_aleatorio",
+      "nombre": "Identificador seudonimizado de auditoría",
+      "dimension": "Auditoría de imputación",
+      "tipo": "Texto",
+      "unidad": "—",
+      "periodo": "Imputación publicada",
+      "definicion": "Identificador asociado al registro en el libro imputado.",
+      "funcion": "Trazabilidad de END HAB",
+      "tratamiento": "Generado o conservado por notebook de imputación.",
+      "dominio_o_control": "Consultar solo en contexto de trazabilidad; evitar difundir identificadores o cruces individuales.",
+      "cobertura": null,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_Imputacion_mediana. GH.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+      "hojas": "Auditoria_END_HAB / Detalle_Donantes"
+    },
+    {
+      "campo": "estrato",
+      "nombre": "Estrato de auditoría",
+      "dimension": "Auditoría de imputación",
+      "tipo": "Categórico",
+      "unidad": "Habitantes",
+      "periodo": "Imputación publicada",
+      "definicion": "Estrato poblacional del registro imputado o donante.",
+      "funcion": "Trazabilidad de END HAB",
+      "tratamiento": "Generado o conservado por notebook de imputación.",
+      "dominio_o_control": "Consultar solo en contexto de trazabilidad; evitar difundir identificadores o cruces individuales.",
+      "cobertura": null,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_Imputacion_mediana. GH.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+      "hojas": "Auditoria_END_HAB / Detalle_Donantes"
+    },
+    {
+      "campo": "END HAB original",
+      "nombre": "Valor original pendiente",
+      "dimension": "Auditoría de imputación",
+      "tipo": "Texto",
+      "unidad": "—",
+      "periodo": "Imputación publicada",
+      "definicion": "Marca literal MEDIANA en las ocho celdas que se sustituyen.",
+      "funcion": "Trazabilidad de END HAB",
+      "tratamiento": "Generado o conservado por notebook de imputación.",
+      "dominio_o_control": "Consultar solo en contexto de trazabilidad; evitar difundir identificadores o cruces individuales.",
+      "cobertura": 8,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_Imputacion_mediana. GH.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+      "hojas": "Auditoria_END_HAB"
+    },
+    {
+      "campo": "END HAB imputado",
+      "nombre": "Valor imputado",
+      "dimension": "Auditoría de imputación",
+      "tipo": "Numérico",
+      "unidad": "EUR/hab.",
+      "periodo": "Imputación publicada",
+      "definicion": "Mediana no ponderada del estrato, redondeada a dos decimales.",
+      "funcion": "Trazabilidad de END HAB",
+      "tratamiento": "Generado o conservado por notebook de imputación.",
+      "dominio_o_control": "Consultar solo en contexto de trazabilidad; evitar difundir identificadores o cruces individuales.",
+      "cobertura": 8,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_Imputacion_mediana. GH.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+      "hojas": "Auditoria_END_HAB"
+    },
+    {
+      "campo": "N donantes",
+      "nombre": "Número de donantes",
+      "dimension": "Auditoría de imputación",
+      "tipo": "Entero",
+      "unidad": "Entidades",
+      "periodo": "Imputación publicada",
+      "definicion": "Recuento de ayuntamientos observados válidos del estrato.",
+      "funcion": "Trazabilidad de END HAB",
+      "tratamiento": "Generado o conservado por notebook de imputación.",
+      "dominio_o_control": "Consultar solo en contexto de trazabilidad; evitar difundir identificadores o cruces individuales.",
+      "cobertura": null,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_Imputacion_mediana. GH.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+      "hojas": "Auditoria_END_HAB / Control_Donantes"
+    },
+    {
+      "campo": "Método",
+      "nombre": "Método aplicado",
+      "dimension": "Auditoría de imputación",
+      "tipo": "Texto",
+      "unidad": "—",
+      "periodo": "Imputación publicada",
+      "definicion": "Descripción del criterio de imputación.",
+      "funcion": "Trazabilidad de END HAB",
+      "tratamiento": "Generado o conservado por notebook de imputación.",
+      "dominio_o_control": "Consultar solo en contexto de trazabilidad; evitar difundir identificadores o cruces individuales.",
+      "cobertura": 8,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_Imputacion_mediana. GH.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+      "hojas": "Auditoria_END_HAB"
+    },
+    {
+      "campo": "Estrato",
+      "nombre": "Estrato del control",
+      "dimension": "Auditoría de imputación",
+      "tipo": "Categórico",
+      "unidad": "Habitantes",
+      "periodo": "Imputación publicada",
+      "definicion": "Categoría poblacional para el resumen de donantes.",
+      "funcion": "Trazabilidad de END HAB",
+      "tratamiento": "Generado o conservado por notebook de imputación.",
+      "dominio_o_control": "Consultar solo en contexto de trazabilidad; evitar difundir identificadores o cruces individuales.",
+      "cobertura": 4,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_Imputacion_mediana. GH.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+      "hojas": "Control_Donantes"
+    },
+    {
+      "campo": "Mediana END HAB (€/hab.)",
+      "nombre": "Mediana de donantes",
+      "dimension": "Auditoría de imputación",
+      "tipo": "Numérico",
+      "unidad": "EUR/hab.",
+      "periodo": "Imputación publicada",
+      "definicion": "Mediana no ponderada de la deuda por habitante de donantes válidos.",
+      "funcion": "Trazabilidad de END HAB",
+      "tratamiento": "Generado o conservado por notebook de imputación.",
+      "dominio_o_control": "Consultar solo en contexto de trazabilidad; evitar difundir identificadores o cruces individuales.",
+      "cobertura": 4,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_Imputacion_mediana. GH.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+      "hojas": "Control_Donantes"
+    },
+    {
+      "campo": "END HAB observado",
+      "nombre": "Valor observado del donante",
+      "dimension": "Auditoría de imputación",
+      "tipo": "Numérico",
+      "unidad": "EUR/hab.",
+      "periodo": "Imputación publicada",
+      "definicion": "Deuda por habitante válida observada en un ayuntamiento donante.",
+      "funcion": "Trazabilidad de END HAB",
+      "tratamiento": "Generado o conservado por notebook de imputación.",
+      "dominio_o_control": "Consultar solo en contexto de trazabilidad; evitar difundir identificadores o cruces individuales.",
+      "cobertura": 91,
+      "estado_metadato": "Contrastado con código y estructura Excel",
+      "fuentes": [
+        {
+          "archivo": "01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+          "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+        },
+        {
+          "archivo": "02_notebooks/ENDICEX_Imputacion_mediana. GH.ipynb",
+          "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb"
+        }
+      ],
+      "campo_web": null,
+      "archivo": "01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+      "hojas": "Detalle_Donantes"
+    }
+  ]
+}

@@ -1,5 +1,8 @@
 # ENDICEX · Catálogo de datasets
 
+**[Diccionario de datos y metadatos](../05_metadatos/README.md)** · [Explorador interactivo](https://endicex.github.io/Endicex/#diccionario-datos).
+
+
 Los cuatro Excel publicados desempeñan funciones distintas. Para reproducir los análisis, empieza por el **Excel mixto ya integrado**. La muestra demostrativa del INE no se fusiona con él.
 
 [FAQ y guía de usuario](../FAQ_ENDICEX.md) · [Pipeline](../ENDICEX_PIPELINE.md) · [Notebooks](../02_notebooks/)

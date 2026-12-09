@@ -1,5 +1,8 @@
 # ENDICEX · Guía de ejecución y trazabilidad de datos
 
+**[Diccionario de datos y metadatos](05_metadatos/README.md)** · [Explorador interactivo](https://endicex.github.io/Endicex/#diccionario-datos).
+
+
 > **Pipeline operativo y notebook demostrativo**  
 > Referencia: versión del repositorio `Endicex-main (2).zip` y precisiones metodológicas de sus autores (noviembre de 2026).  
 > **Regla principal:** para ejecutar el análisis publicado **no es necesario ejecutar el notebook 1, ni unir manualmente su salida con ningún otro fichero**. El proceso operativo comienza cargando directamente el **Excel mixto ya integrado**.
