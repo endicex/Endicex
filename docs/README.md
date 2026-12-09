@@ -19,3 +19,7 @@ Al modificar el FAQ de referencia, actualizar también el HTML y el JSON para co
 Los notebooks y los datasets se mantienen en sus carpetas originales. Los enlaces de Colab no implican que se haya verificado una ejecución integral.
 
 [Volver al proyecto](../)
+
+## ENDICEX AI
+
+Interfaz en `#endicex-ai`, recuperación documental local y endpoint inicialmente vacío. Ver [manual de activación](../06_asistente/README.md).

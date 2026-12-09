@@ -1,0 +1,4 @@
+{
+  "endpoint": "",
+  "note": "Vacío = modo documental. Tras desplegar en Cloudflare Free, usar URL real HTTPS /api/ask."
+}

@@ -13,6 +13,8 @@ Su propósito es mostrar el potencial de las metodologías analíticas **transpa
 
 ## Guía de usuario y reproducibilidad
 
+**[ENDICEX AI · asistente documental](https://endicex.github.io/Endicex/#endicex-ai)** — recuperación local con fuentes; conexión generativa opcional pendiente de activación. [Instalación](06_asistente/README.md).
+
 **[Guía interactiva en la web de ENDICEX](https://endicex.github.io/Endicex/#guia-usuario)** — buscador, filtros y recorrido de ejecución paso a paso.
 
 **[Preguntas frecuentes y guía de ejecución de ENDICEX](FAQ_ENDICEX.md)** — acceso directo a los datasets, nombres exactos de los notebooks, apertura en Google Colab, archivos de salida y controles de validación.

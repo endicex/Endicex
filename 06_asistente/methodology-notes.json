@@ -1,0 +1,98 @@
+[
+  {
+    "id": "m-social",
+    "title": "PCA social y vulnerabilidad socioeconómica",
+    "text": "La primera componente social se obtiene de pobreza relativa y renta neta media por persona con signo invertido, tras tipificación robusta (valor menos mediana, dividido por IQR). Se ajusta sobre 111 entidades y se orienta hacia mayor pobreza. Gini es descriptivo, no variable activa. PCS1 se estandariza ajustando sobre las 101 aptas y se aplica a 111. No es un índice de desempeño.",
+    "keywords": "vse vulnerabilidad social pobreza renta pcs1 pca social gini",
+    "links": [
+      {
+        "label": "Fuente metodológica",
+        "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+      },
+      {
+        "label": "Trazabilidad",
+        "url": "https://github.com/endicex/Endicex/blob/main/05_metadatos/ENDICEX_DATA_LINEAGE.md"
+      }
+    ]
+  },
+  {
+    "id": "m-fin",
+    "title": "PCA financiero e ingeniería de características",
+    "text": "Sobre 101 entidades aptas: R(x)=(x-mediana)/IQR; max(0,R(END HAB)) para deuda elevada; abs(R(GTO HAB)) para atipicidad de gasto; abs(R(INV POR HAB)) para inversión. Se aplica StandardScaler y PCA financiero; PC1 se orienta hacia atipicidad de gasto y PC2 hacia deuda elevada. Las dos componentes se reestandarizan y dividen por raíz de 2 para equilibrar la varianza agregada del bloque financiero con la del social.",
+    "keywords": "pca financiero pcf1 pcf2 deuda gasto inversion ponderacion raiz dos iqr atipicidad",
+    "links": [
+      {
+        "label": "Fuente metodológica",
+        "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+      },
+      {
+        "label": "Trazabilidad",
+        "url": "https://github.com/endicex/Endicex/blob/main/05_metadatos/ENDICEX_DATA_LINEAGE.md"
+      }
+    ]
+  },
+  {
+    "id": "m-k",
+    "title": "Selección de K=5 y coeficiente de silueta",
+    "text": "K-means compara K=2 a 10 mediante silueta y codo, semilla 42, 50 inicializaciones, máximo 500 iteraciones en diagnóstico. K=6 alcanza silueta 0,4175 pero incumple el mínimo de cuatro entidades por conglomerado. Se selecciona K=5, silueta 0,4047. K1=13, K2=48, K3=32, K4=4, K5=4; total 101. No son rankings ni hallazgos de fiscalización.",
+    "keywords": "por que cinco 5 seis 6 conglomerados kmeans k-means elegir k codo silueta",
+    "links": [
+      {
+        "label": "Fuente metodológica",
+        "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+      },
+      {
+        "label": "Trazabilidad",
+        "url": "https://github.com/endicex/Endicex/blob/main/05_metadatos/ENDICEX_DATA_LINEAGE.md"
+      }
+    ]
+  },
+  {
+    "id": "m-rend",
+    "title": "Rendición de cuentas y exclusión del modelo",
+    "text": "101 entidades disponían de cuentas 2024 rendidas y 10 no. Ambas cuentas 2023 y 2024: 100; solo 2023: 4; solo 2024: 1; ninguna: 6. Falta rendición=0 si ambas, 0,5 si una y 1 si ninguna. Los diez registros sin cuentas 2024 no aportan datos financieros al modelo; sus ceros no son observaciones. Conservan componente social. No se infiere causalidad ni estado actual.",
+    "keywords": "no rendicion cuentas 2023 2024 diez 10 excluidas ausencia faltantes",
+    "links": [
+      {
+        "label": "Fuente metodológica",
+        "url": "https://github.com/endicex/Endicex/blob/main/05_metadatos/ENDICEX_DATA_DICTIONARY.md"
+      },
+      {
+        "label": "Trazabilidad",
+        "url": "https://github.com/endicex/Endicex/blob/main/05_metadatos/ENDICEX_DATA_LINEAGE.md"
+      }
+    ]
+  },
+  {
+    "id": "m-limits",
+    "title": "Alcance, limitaciones y uso fiscalizador",
+    "text": "Investigación exploratoria con muestra no representativa de 111 entidades (109 ayuntamientos y Ceuta y Melilla). La clasificación de 101 permite explorar patrones y plantear preguntas para planificar fiscalizaciones, no calificar gestión ni demostrar irregularidades, causalidad o riesgo individual. Código INE no equivale a anonimización. Licencia pendiente de definir.",
+    "keywords": "representatividad extrapolar riesgo fiscalizacion auditoria irregularidades ranking privacidad licencia anonimato",
+    "links": [
+      {
+        "label": "Fuente metodológica",
+        "url": "https://github.com/endicex/Endicex/blob/main/README.md"
+      },
+      {
+        "label": "Trazabilidad",
+        "url": "https://github.com/endicex/Endicex/blob/main/05_metadatos/ENDICEX_DATA_LINEAGE.md"
+      }
+    ]
+  },
+  {
+    "id": "m-trace",
+    "title": "Orden de reproducción y diferencias entre versiones",
+    "text": "El pipeline operativo comienza con ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx; no es necesario ejecutar ni fusionar el notebook demostrativo. Después notebook 2 de imputación, Excel imputado, notebook 3 PCA y K-means, Excel final y notebook 4 gráficos. EDA usa Excel imputado. La identidad literal de los Excel entre versiones no está certificada y los identificadores seudónimos pueden variar.",
+    "keywords": "pipeline reproducir orden notebooks version trazabilidad integrar muestra",
+    "links": [
+      {
+        "label": "Fuente metodológica",
+        "url": "https://github.com/endicex/Endicex/blob/main/ENDICEX_PIPELINE.md"
+      },
+      {
+        "label": "Trazabilidad",
+        "url": "https://github.com/endicex/Endicex/blob/main/05_metadatos/ENDICEX_DATA_LINEAGE.md"
+      }
+    ]
+  }
+]
