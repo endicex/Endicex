@@ -8,6 +8,12 @@ Su propósito es mostrar el potencial de las metodologías analíticas **transpa
 
 > **Alcance:** investigación exploratoria. Los resultados no constituyen hallazgos de fiscalización ni valoraciones sobre la gestión de las entidades analizadas.
 
+## Guía de usuario y reproducibilidad
+
+**[Preguntas frecuentes y guía de ejecución de ENDICEX](FAQ_ENDICEX.md)** — acceso directo a los datasets, nombres exactos de los notebooks, apertura en Google Colab, archivos de salida y controles de validación.
+
+Para reproducir el análisis publicado, comienza por el Excel mixto ya integrado y sigue la [guía del pipeline](ENDICEX_PIPELINE.md). No es necesario ejecutar el notebook demostrativo de muestreo ni fusionar su salida con otros ficheros.
+
 ## 1. Objetivos
 
 - Integrar información procedente de fuentes heterogéneas en una base de análisis común.
