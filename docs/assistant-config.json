@@ -1,4 +1,4 @@
 {
-  "endpoint": "",
-  "note": "Vacío = modo documental. Tras desplegar en Cloudflare Free, usar URL real HTTPS /api/ask."
+  "endpoint": "https://endicex.endicex2026.workers.dev/api/ask",
+  "note": "URL pública comunicada por el titular. Generación desactivada hasta verificar plan Free, despliegue y bindings."
 }

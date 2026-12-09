@@ -1,6 +1,6 @@
 # ENDICEX AI · Asistente híbrido v1.0
 
-**Estado:** recuperación documental estática preparada para GitHub Pages; conexión generativa no desplegada ni activada. Endpoint vacío. No hay claves ni servicios de pago contratados.
+**Estado:** recuperación documental estática preparada para GitHub Pages; conexión generativa no desplegada ni activada. Endpoint público comunicado por el titular: `https://endicex.endicex2026.workers.dev/api/ask`. El código mantiene AI_ENABLED=false hasta confirmación del plan Free. No se ha verificado el despliegue privado de Cloudflare.
 
 [Web](https://endicex.github.io/Endicex/#endicex-ai) · [FAQ](../FAQ_ENDICEX.md) · [Metadatos](../05_metadatos/)
 
@@ -51,3 +51,7 @@ node 06_asistente/test-retrieval.mjs
 ```
 
 Publicar corpus regenerado. Si el Worker está activo, redesplegarlo para mantener sincronía. No añadir Excel con registros individuales.
+
+## Conexión del titular
+
+El nombre de Worker en `wrangler.json` es `endicex`, para corresponder a la URL comunicada. Si Cloudflare está conectado a GitHub, verificar que el último despliegue de main es correcto, con directorio `06_asistente`. La ruta pública [estado del servicio](https://endicex.endicex2026.workers.dev/api/health) no ejecuta el modelo; devuelve indicadores de configuración (sin secretos). No certifica el plan de facturación. Confirmar Workers Free antes de activar AI_ENABLED; después comprobar una consulta generativa real. El modo documental local sigue disponible incluso si Cloudflare falla.
