@@ -1,0 +1,503 @@
+{
+  "title": "ENDICEX · Preguntas frecuentes y guía de reproducibilidad",
+  "source": "https://github.com/endicex/Endicex/blob/main/FAQ_ENDICEX.md",
+  "groups": [
+    {
+      "category": "Inicio y obtención de datos",
+      "items": [
+        {
+          "id": 1,
+          "question": "¿Por dónde debo empezar para reproducir los análisis de ENDICEX?",
+          "answer_markdown": "Descarga el Excel mixto integrado y cárgalo en el notebook de imputación. Contiene los datos socioeconómicos y económico-financieros disponibles de las 111 entidades. No necesitas reconstruir la muestra.\n\n- **Dataset de entrada:** [`ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx`](01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx)\n- **Notebook que debes ejecutar:** [`ENDICEX_Imputacion_mediana. GH.ipynb`](02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb) · [Abrir en Colab](https://colab.research.google.com/github/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb)\n- **Salida de referencia:** [`ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx`](01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx)\n- **Documentación metodológica:** [`ENDICEX_PIPELINE.md`](ENDICEX_PIPELINE.md)\n\n**Siguiente paso:** utilizar el Excel imputado en el notebook de PCA y K-means (pregunta 7).",
+          "links": [
+            {
+              "label": "ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx",
+              "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx"
+            },
+            {
+              "label": "Descargar Excel",
+              "url": "https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx"
+            },
+            {
+              "label": "ENDICEX_Imputacion_mediana. GH.ipynb",
+              "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb"
+            },
+            {
+              "label": "Abrir en Colab",
+              "url": "https://colab.research.google.com/github/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb"
+            },
+            {
+              "label": "ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+              "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+            },
+            {
+              "label": "Descargar Excel",
+              "url": "https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+            },
+            {
+              "label": "ENDICEX_PIPELINE.md",
+              "url": "https://github.com/endicex/Endicex/blob/main/ENDICEX_PIPELINE.md"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "question": "¿Cómo puedo reproducir la selección de la muestra y la obtención de datos del INE?",
+          "answer_markdown": "Ejecuta el notebook demostrativo de muestreo. Utiliza fuentes del INE (Padrón 2025 y ADRH 2024) y genera una muestra ilustrativa de 111 entidades (109 ayuntamientos, Ceuta y Melilla). Las consultas actuales pueden diferir del corte temporal publicado.\n\n- **Notebook demostrativo:** [`ENDICEX_INE_API_MUESTREO_111_GH_vd_revisado.ipynb`](02_notebooks/ENDICEX_INE_API_MUESTREO_111_GH_vd_revisado.ipynb) · [Abrir en Colab](https://colab.research.google.com/github/endicex/Endicex/blob/main/02_notebooks/ENDICEX_INE_API_MUESTREO_111_GH_vd_revisado.ipynb)\n- **Dataset de salida de referencia:** [`ENDICEX_Muestra_111_Cobertura_Provincial_Total.xlsx`](01_datos/ENDICEX_Muestra_111_Cobertura_Provincial_Total.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_Muestra_111_Cobertura_Provincial_Total.xlsx)\n\n**Importante:** no hay que fusionar este resultado con el Excel mixto ni utilizarlo como entrada del notebook 2.",
+          "links": [
+            {
+              "label": "ENDICEX_INE_API_MUESTREO_111_GH_vd_revisado.ipynb",
+              "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_INE_API_MUESTREO_111_GH_vd_revisado.ipynb"
+            },
+            {
+              "label": "Abrir en Colab",
+              "url": "https://colab.research.google.com/github/endicex/Endicex/blob/main/02_notebooks/ENDICEX_INE_API_MUESTREO_111_GH_vd_revisado.ipynb"
+            },
+            {
+              "label": "ENDICEX_Muestra_111_Cobertura_Provincial_Total.xlsx",
+              "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Muestra_111_Cobertura_Provincial_Total.xlsx"
+            },
+            {
+              "label": "Descargar Excel",
+              "url": "https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_Muestra_111_Cobertura_Provincial_Total.xlsx"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "question": "¿Tengo que integrar manualmente los datos socioeconómicos y financieros?",
+          "answer_markdown": "No. El dataset mixto ya reúne los indicadores socioeconómicos y la información económico-financiera disponible de fuentes institucionales (PICEX, IDECAL y Eustat, según corresponda).\n\n- **Dataset integrado:** [`ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx`](01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx)\n- **Documentación de fuentes y proceso:** [`ENDICEX_PIPELINE.md`](ENDICEX_PIPELINE.md)\n\nPara iniciar el análisis, carga este fichero directamente en [`ENDICEX_Imputacion_mediana. GH.ipynb`](02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb) · [Abrir en Colab](https://colab.research.google.com/github/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb).",
+          "links": [
+            {
+              "label": "ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx",
+              "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx"
+            },
+            {
+              "label": "Descargar Excel",
+              "url": "https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx"
+            },
+            {
+              "label": "ENDICEX_PIPELINE.md",
+              "url": "https://github.com/endicex/Endicex/blob/main/ENDICEX_PIPELINE.md"
+            },
+            {
+              "label": "ENDICEX_Imputacion_mediana. GH.ipynb",
+              "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb"
+            },
+            {
+              "label": "Abrir en Colab",
+              "url": "https://colab.research.google.com/github/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Preparación y tratamiento de datos",
+      "items": [
+        {
+          "id": 4,
+          "question": "¿Cómo puedo reproducir la imputación de los valores ausentes?",
+          "answer_markdown": "Abre el notebook 2 en Colab, carga el dataset mixto (hoja `Muestra_111`) y ejecuta las celdas en orden. El procedimiento sustituye las ocho marcas `MEDIANA` de endeudamiento por habitante (`END HAB`) por la mediana de los ayuntamientos donantes del estrato poblacional correspondiente. Ceuta y Melilla no actúan como donantes.\n\n- **Dataset de entrada:** [`ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx`](01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx)\n- **Notebook:** [`ENDICEX_Imputacion_mediana. GH.ipynb`](02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb) · [Abrir en Colab](https://colab.research.google.com/github/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb)\n- **Dataset de salida de referencia:** [`ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx`](01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx)\n\n**Validación:** comprueba que únicamente se han imputado las celdas previstas y que se han generado las hojas de control. Conserva el Excel de tu ejecución para continuar con PCA o EDA.",
+          "links": [
+            {
+              "label": "ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx",
+              "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx"
+            },
+            {
+              "label": "Descargar Excel",
+              "url": "https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx"
+            },
+            {
+              "label": "ENDICEX_Imputacion_mediana. GH.ipynb",
+              "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb"
+            },
+            {
+              "label": "Abrir en Colab",
+              "url": "https://colab.research.google.com/github/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb"
+            },
+            {
+              "label": "ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+              "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+            },
+            {
+              "label": "Descargar Excel",
+              "url": "https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "question": "¿Cómo puedo comprobar las imputaciones realizadas?",
+          "answer_markdown": "Consulta las hojas `Auditoria_END_HAB`, `Control_Donantes` y `Detalle_Donantes` del fichero imputado para revisar las sustituciones y los criterios utilizados.\n\n- **Dataset con hojas de auditoría:** [`ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx`](01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx)\n- **Código de imputación:** [`ENDICEX_Imputacion_mediana. GH.ipynb`](02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb) · [Abrir en Colab](https://colab.research.google.com/github/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb)\n- **Dataset original para contraste:** [`ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx`](01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx)",
+          "links": [
+            {
+              "label": "ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+              "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+            },
+            {
+              "label": "Descargar Excel",
+              "url": "https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+            },
+            {
+              "label": "ENDICEX_Imputacion_mediana. GH.ipynb",
+              "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb"
+            },
+            {
+              "label": "Abrir en Colab",
+              "url": "https://colab.research.google.com/github/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Imputacion_mediana.%20GH.ipynb"
+            },
+            {
+              "label": "ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx",
+              "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx"
+            },
+            {
+              "label": "Descargar Excel",
+              "url": "https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Análisis exploratorio",
+      "items": [
+        {
+          "id": 6,
+          "question": "¿Cómo puedo reproducir el análisis exploratorio de datos (EDA)?",
+          "answer_markdown": "Carga el Excel imputado en el notebook EDA y ejecuta sus celdas. No es necesario ejecutar PCA ni K-means. Se analizan tres indicadores sociales para 111 entidades y cuatro financieros para 101 entidades con cuentas rendidas.\n\n- **Dataset de entrada:** [`ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx`](01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx)\n- **Notebook:** [`ENDICEX_EDA_4_Bloques_Colab.ipynb`](02_notebooks/analisis_exploratorio/ENDICEX_EDA_4_Bloques_Colab.ipynb) · [Abrir en Colab](https://colab.research.google.com/github/endicex/Endicex/blob/main/02_notebooks/analisis_exploratorio/ENDICEX_EDA_4_Bloques_Colab.ipynb)\n- **Carpeta de salida:** `ENDICEX_EDA_4_BLOQUES_SALIDAS/`, con subcarpetas `figuras/` y `tablas/`.\n- **Documentación:** [README del EDA](02_notebooks/analisis_exploratorio/README.md).\n- **Resultados de referencia:** [14 fichas gráficas en PNG y SVG y tablas descriptivas](03_resultados/analisis_exploratorio/).\n\n**Validación:** comprueba los recuentos de 111 y 101 entidades, las ocho imputaciones y las 14 fichas. El notebook puede generar una tabla de trazabilidad con códigos INE: no debe publicarse sin revisión de confidencialidad.",
+          "links": [
+            {
+              "label": "ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+              "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+            },
+            {
+              "label": "Descargar Excel",
+              "url": "https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+            },
+            {
+              "label": "ENDICEX_EDA_4_Bloques_Colab.ipynb",
+              "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/analisis_exploratorio/ENDICEX_EDA_4_Bloques_Colab.ipynb"
+            },
+            {
+              "label": "Abrir en Colab",
+              "url": "https://colab.research.google.com/github/endicex/Endicex/blob/main/02_notebooks/analisis_exploratorio/ENDICEX_EDA_4_Bloques_Colab.ipynb"
+            },
+            {
+              "label": "README del EDA",
+              "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/analisis_exploratorio/README.md"
+            },
+            {
+              "label": "14 fichas gráficas en PNG y SVG y tablas descriptivas",
+              "url": "https://github.com/endicex/Endicex/tree/main/03_resultados/analisis_exploratorio/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Análisis multivariante",
+      "items": [
+        {
+          "id": 7,
+          "question": "¿Cómo puedo reproducir el análisis de componentes principales y K-means?",
+          "answer_markdown": "Abre el notebook 3 y carga el Excel imputado. Ejecuta las celdas en orden: el procedimiento construye tres componentes analíticas y clasifica 101 entidades en cinco conglomerados.\n\n- **Dataset de entrada:** [`ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx`](01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx)\n- **Notebook:** [`ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb`](02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb) · [Abrir en Colab](https://colab.research.google.com/github/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb)\n- **Dataset de salida de referencia:** [`ENDICEX_Resultados_PCA_Kmeans_K5.xlsx`](01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx)\n\n**Siguiente paso:** emplear el Excel de resultados generado como entrada del notebook 4 o del notebook geoespacial.",
+          "links": [
+            {
+              "label": "ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+              "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+            },
+            {
+              "label": "Descargar Excel",
+              "url": "https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+            },
+            {
+              "label": "ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+              "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+            },
+            {
+              "label": "Abrir en Colab",
+              "url": "https://colab.research.google.com/github/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+            },
+            {
+              "label": "ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+              "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+            },
+            {
+              "label": "Descargar Excel",
+              "url": "https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "question": "¿En qué archivo se encuentran los resultados definitivos de PCA y K-means?",
+          "answer_markdown": "El libro final contiene las hojas `Resumen`, `101_municipios`, `Base_111` y `Metodologia`.\n\n- **Dataset de resultados:** [`ENDICEX_Resultados_PCA_Kmeans_K5.xlsx`](01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx)\n- **Notebook que lo genera:** [`ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb`](02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb) · [Abrir en Colab](https://colab.research.google.com/github/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb)\n\nEs el fichero de entrada de los notebooks de gráficos y cartografía.",
+          "links": [
+            {
+              "label": "ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+              "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+            },
+            {
+              "label": "Descargar Excel",
+              "url": "https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+            },
+            {
+              "label": "ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+              "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+            },
+            {
+              "label": "Abrir en Colab",
+              "url": "https://colab.research.google.com/github/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "question": "¿Cómo puedo verificar los resultados obtenidos mediante K-means?",
+          "answer_markdown": "Contrasta tus resultados con el Excel publicado. De las 111 entidades, 101 se clasifican y 10 quedan sin asignación.\n\n| Perfil | Entidades |\n| --- | ---: |\n| K1 | 13 |\n| K2 | 48 |\n| K3 | 32 |\n| K4 | 4 |\n| K5 | 4 |\n| **Total** | **101** |\n\nComprueba también los componentes PCA, los centroides, las siluetas y las versiones de los ficheros. Los tamaños por sí solos no garantizan la equivalencia del modelo.\n\n- **Dataset de referencia:** [`ENDICEX_Resultados_PCA_Kmeans_K5.xlsx`](01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx)\n- **Notebook:** [`ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb`](02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb) · [Abrir en Colab](https://colab.research.google.com/github/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb)\n- **Guía de controles y trazabilidad:** [`ENDICEX_PIPELINE.md`](ENDICEX_PIPELINE.md)",
+          "links": [
+            {
+              "label": "ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+              "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+            },
+            {
+              "label": "Descargar Excel",
+              "url": "https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+            },
+            {
+              "label": "ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb",
+              "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+            },
+            {
+              "label": "Abrir en Colab",
+              "url": "https://colab.research.google.com/github/endicex/Endicex/blob/main/02_notebooks/ENDICEX_111_PCA_CLUSTER_GH.Revisado..ipynb"
+            },
+            {
+              "label": "ENDICEX_PIPELINE.md",
+              "url": "https://github.com/endicex/Endicex/blob/main/ENDICEX_PIPELINE.md"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Visualización de resultados",
+      "items": [
+        {
+          "id": 10,
+          "question": "¿Cómo puedo reproducir los gráficos de los cinco perfiles?",
+          "answer_markdown": "Carga el Excel final de PCA y K-means en el notebook 4 (hoja `Base_111`, encabezados en la cuarta fila). El notebook utiliza los resultados existentes sin reajustar el modelo.\n\n- **Dataset de entrada:** [`ENDICEX_Resultados_PCA_Kmeans_K5.xlsx`](01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx)\n- **Notebook:** [`ENDICEX_Graficos_Clusters_GH.ipynb`](02_notebooks/ENDICEX_Graficos_Clusters_GH.ipynb) · [Abrir en Colab](https://colab.research.google.com/github/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Graficos_Clusters_GH.ipynb)\n\nEntre las salidas definidas en el código figuran:\n\n- `ENDICEX_Comparacion_PCS_PCF1_PCF2.png`\n- `ENDICEX_Comparacion_PCS_PCF1_PCF2.svg`\n- `ENDICEX_Figura5_Interactiva_K5.html`\n- `ENDICEX_Radiografia_Clusters_K1_K5.html`\n\nConsulta las [figuras publicadas](04_graficos/) y los [resultados](03_resultados/). Algunos productos definidos en el código pueden no estar publicados como archivos independientes.",
+          "links": [
+            {
+              "label": "ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+              "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+            },
+            {
+              "label": "Descargar Excel",
+              "url": "https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+            },
+            {
+              "label": "ENDICEX_Graficos_Clusters_GH.ipynb",
+              "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Graficos_Clusters_GH.ipynb"
+            },
+            {
+              "label": "Abrir en Colab",
+              "url": "https://colab.research.google.com/github/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Graficos_Clusters_GH.ipynb"
+            },
+            {
+              "label": "figuras publicadas",
+              "url": "https://github.com/endicex/Endicex/tree/main/04_graficos/"
+            },
+            {
+              "label": "resultados",
+              "url": "https://github.com/endicex/Endicex/tree/main/03_resultados/"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "question": "¿Cómo puedo reproducir el análisis de las entidades que no rindieron cuentas?",
+          "answer_markdown": "Consulta el bloque 5 del notebook de gráficos y carga el Excel final de resultados. Examina la componente social de las diez entidades que no disponían de cuentas rendidas de 2024 en el momento del análisis. No se les asignan componentes financieros ni conglomerados.\n\n- **Dataset de entrada:** [`ENDICEX_Resultados_PCA_Kmeans_K5.xlsx`](01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx)\n- **Notebook (bloque 5):** [`ENDICEX_Graficos_Clusters_GH.ipynb`](02_notebooks/ENDICEX_Graficos_Clusters_GH.ipynb) · [Abrir en Colab](https://colab.research.google.com/github/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Graficos_Clusters_GH.ipynb)\n\nNo se pueden establecer relaciones causales entre vulnerabilidad y no rendición a partir de este análisis descriptivo.",
+          "links": [
+            {
+              "label": "ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+              "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+            },
+            {
+              "label": "Descargar Excel",
+              "url": "https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+            },
+            {
+              "label": "ENDICEX_Graficos_Clusters_GH.ipynb",
+              "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Graficos_Clusters_GH.ipynb"
+            },
+            {
+              "label": "Abrir en Colab",
+              "url": "https://colab.research.google.com/github/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Graficos_Clusters_GH.ipynb"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "question": "¿Cómo puedo reproducir el mapa geoespacial?",
+          "answer_markdown": "El notebook geoespacial requiere el libro final (hoja `Base_111`) y la cartografía oficial del IGN/CNIG. Sigue las instrucciones de descarga incluidas en el propio cuaderno.\n\n- **Dataset de entrada:** [`ENDICEX_Resultados_PCA_Kmeans_K5.xlsx`](01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx)\n- **Archivo adicional obligatorio:** `lineas_limite.zip` (IGN/CNIG; no incluido en el repositorio).\n- **Notebook:** [`ENDICEX_Mapa_Geoespacial_GH.ipynb`](02_notebooks/ENDICEX_Mapa_Geoespacial_GH.ipynb) · [Abrir en Colab](https://colab.research.google.com/github/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Mapa_Geoespacial_GH.ipynb)\n- **Salidas:** mapas PNG y JPG y un ZIP de resultados; consulta los [mapas publicados](03_resultados/).\n\nNo se recalculan PCA ni K-means. Revisa las salidas antes de difundirlas por su potencial identificativo.",
+          "links": [
+            {
+              "label": "ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+              "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+            },
+            {
+              "label": "Descargar Excel",
+              "url": "https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+            },
+            {
+              "label": "ENDICEX_Mapa_Geoespacial_GH.ipynb",
+              "url": "https://github.com/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Mapa_Geoespacial_GH.ipynb"
+            },
+            {
+              "label": "Abrir en Colab",
+              "url": "https://colab.research.google.com/github/endicex/Endicex/blob/main/02_notebooks/ENDICEX_Mapa_Geoespacial_GH.ipynb"
+            },
+            {
+              "label": "mapas publicados",
+              "url": "https://github.com/endicex/Endicex/tree/main/03_resultados/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "category": "Reproducibilidad y soporte",
+      "items": [
+        {
+          "id": 13,
+          "question": "¿Puedo ejecutar un notebook sin haber ejecutado los anteriores?",
+          "answer_markdown": "Sí. Puedes comenzar en la etapa que te interese utilizando el dataset publicado correspondiente.\n\n- Para imputación: [`ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx`](01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx).\n- Para EDA o PCA y K-means: [`ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx`](01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx).\n- Para gráficos o cartografía: [`ENDICEX_Resultados_PCA_Kmeans_K5.xlsx`](01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx).\n- Para cartografía necesitas además `lineas_limite.zip`.\n\nConsulta la [`ENDICEX_PIPELINE.md`](ENDICEX_PIPELINE.md) para comprobar las dependencias.",
+          "links": [
+            {
+              "label": "ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx",
+              "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx"
+            },
+            {
+              "label": "Descargar Excel",
+              "url": "https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx"
+            },
+            {
+              "label": "ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+              "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+            },
+            {
+              "label": "Descargar Excel",
+              "url": "https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+            },
+            {
+              "label": "ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+              "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+            },
+            {
+              "label": "Descargar Excel",
+              "url": "https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+            },
+            {
+              "label": "ENDICEX_PIPELINE.md",
+              "url": "https://github.com/endicex/Endicex/blob/main/ENDICEX_PIPELINE.md"
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "question": "¿Qué hago si Google Colab no encuentra el fichero de entrada?",
+          "answer_markdown": "Comprueba que has cargado el archivo en la sesión actual, que su nombre coincide exactamente con el esperado (incluidos espacios y puntos) y que has ejecutado las celdas de preparación. Algunos notebooks solicitan la carga manual mediante funciones de Colab.\n\n- Notebook 2: [`ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx`](01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx).\n- Notebook 3 y EDA: [`ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx`](01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx).\n- Notebook 4 y geoespacial: [`ENDICEX_Resultados_PCA_Kmeans_K5.xlsx`](01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx).\n- Geoespacial: también `lineas_limite.zip`.\n\nSi el navegador renombra un archivo descargado añadiendo un sufijo, comprueba el nombre antes de cargarlo. Guarda los resultados antes de cerrar o reiniciar la sesión de Colab.",
+          "links": [
+            {
+              "label": "ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx",
+              "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx"
+            },
+            {
+              "label": "Descargar Excel",
+              "url": "https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx"
+            },
+            {
+              "label": "ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+              "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+            },
+            {
+              "label": "Descargar Excel",
+              "url": "https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+            },
+            {
+              "label": "ENDICEX_Resultados_PCA_Kmeans_K5.xlsx",
+              "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+            },
+            {
+              "label": "Descargar Excel",
+              "url": "https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_Resultados_PCA_Kmeans_K5.xlsx"
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "question": "¿Dónde puedo consultar las dependencias y los requisitos técnicos?",
+          "answer_markdown": "El entorno recomendado es [Google Colab](https://colab.research.google.com/). Los enlaces de esta guía abren los cuadernos mediante las rutas de GitHub. Si utilizas Jupyter Notebook o JupyterLab localmente, revisa las dependencias y adapta las funciones de carga y descarga propias de Colab.\n\n- [`requirements.txt`](requirements.txt)\n- [`environment.yml`](environment.yml)\n- **Guía de ejecución:** [`ENDICEX_PIPELINE.md`](ENDICEX_PIPELINE.md)\n\nLos enlaces de apertura no garantizan por sí solos la compatibilidad del entorno ni la ejecución integral.",
+          "links": [
+            {
+              "label": "Google Colab",
+              "url": "https://colab.research.google.com/"
+            },
+            {
+              "label": "requirements.txt",
+              "url": "https://github.com/endicex/Endicex/blob/main/requirements.txt"
+            },
+            {
+              "label": "environment.yml",
+              "url": "https://github.com/endicex/Endicex/blob/main/environment.yml"
+            },
+            {
+              "label": "ENDICEX_PIPELINE.md",
+              "url": "https://github.com/endicex/Endicex/blob/main/ENDICEX_PIPELINE.md"
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "question": "¿Está garantizada la reproducción exacta de todos los archivos publicados?",
+          "answer_markdown": "No se ha acreditado la identidad literal de los Excel mixto e imputado publicados como par entrada/salida de una misma ejecución. La guía documenta continuidad de entidades y variables, pero también diferencias en identificadores seudónimos y estructura de hojas.\n\n- **Guía de ejecución y trazabilidad:** [`ENDICEX_PIPELINE.md`](ENDICEX_PIPELINE.md)\n- **Dataset mixto publicado:** [`ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx`](01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx)\n- **Dataset imputado publicado:** [`ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx`](01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx) · [Descargar Excel](https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx)\n\nPara contrastes técnicos entre versiones utiliza `codigo_ine` en un entorno adecuado; no presupongas la estabilidad de `id_aleatorio`. Evita difundir datos identificativos. Las diferencias de versionado no requieren fusionar la salida del notebook 1 con el dataset mixto.",
+          "links": [
+            {
+              "label": "ENDICEX_PIPELINE.md",
+              "url": "https://github.com/endicex/Endicex/blob/main/ENDICEX_PIPELINE.md"
+            },
+            {
+              "label": "ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx",
+              "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx"
+            },
+            {
+              "label": "Descargar Excel",
+              "url": "https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_con_Datos_Plataforma_sin_imputaciones_para_carga.xlsx"
+            },
+            {
+              "label": "ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx",
+              "url": "https://github.com/endicex/Endicex/blob/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+            },
+            {
+              "label": "Descargar Excel",
+              "url": "https://raw.githubusercontent.com/endicex/Endicex/main/01_datos/ENDICEX_111_Anonimo_END_HAB_Imputado.xlsx"
+            }
+          ]
+        },
+        {
+          "id": 17,
+          "question": "¿Dónde puedo comunicar una incidencia o proponer una mejora?",
+          "answer_markdown": "Utiliza [Issues de ENDICEX](https://github.com/endicex/Endicex/issues). Indica el nombre exacto del notebook, el nombre del archivo de entrada, la versión o commit utilizado, el entorno de ejecución y el mensaje de error. No incluyas información identificativa ni datos de acceso.",
+          "links": [
+            {
+              "label": "Issues de ENDICEX",
+              "url": "https://github.com/endicex/Endicex/issues"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

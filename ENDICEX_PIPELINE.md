@@ -4,6 +4,8 @@
 > Referencia: versión del repositorio `Endicex-main (2).zip` y precisiones metodológicas de sus autores (noviembre de 2026).  
 > **Regla principal:** para ejecutar el análisis publicado **no es necesario ejecutar el notebook 1, ni unir manualmente su salida con ningún otro fichero**. El proceso operativo comienza cargando directamente el **Excel mixto ya integrado**.
 
+[FAQ de usuario](FAQ_ENDICEX.md) · [Catálogo de datasets](01_datos/) · [Catálogo de notebooks](02_notebooks/)
+
 ## 1. Cómo interpretar el repositorio
 
 ENDICEX incluye **cuatro notebooks** con funciones diferentes, pero **no todos son pasos consecutivos obligatorios**:
