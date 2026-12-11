@@ -1,0 +1,54 @@
+name: ENDICEX AI - prueba pública
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/endicex-ai-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verificar despliegue y una consulta generativa
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, time, re
+          root = "https://endicex.endicex2026.workers.dev"
+          site = "https://endicex.github.io/Endicex/"
+          origin = "https://endicex.github.io"
+          def get(url):
+              with urllib.request.urlopen(urllib.request.Request(url,headers={"Cache-Control":"no-cache","User-Agent":"ENDICEX-AI-smoke/1.2"}),timeout=10) as r:
+                  return r.read()
+          for attempt in range(8):
+              try:
+                  health = json.loads(get(root+"/api/health"))
+                  config = json.loads(get(site+"assistant-config.json"))
+                  page = get(site).decode()
+                  if health.get("version") == "1.2" and health.get("mode") == "ready" and all(health.get(k) is True for k in ("ai_binding","quota_binding","rate_limit_configured")) and config.get("endpoint") == root+"/api/ask" and "assistant.mjs?v=1.2" in page:
+                      print("Configuración pública comprobada:", json.dumps(health))
+                      break
+                  print("Configuración aún no lista:", json.dumps(health))
+              except Exception as e:
+                  print("Comprobación de acceso:", type(e).__name__, str(e))
+              if attempt < 7:
+                  time.sleep(12)
+          else:
+              raise SystemExit("No se ha podido confirmar despliegue dinámico y web; no se ha consumido IA.")
+          req=urllib.request.Request(root+"/api/ask",data=json.dumps({"question":"¿Cómo se ha calculado el PCA financiero?"}).encode(),headers={"Content-Type":"application/json","Origin":origin},method="POST")
+          with urllib.request.urlopen(req,timeout=60) as r:
+              assert r.headers.get("Access-Control-Allow-Origin")==origin, "CORS incorrecto"
+              result=json.load(r)
+          if result.get("mode") != "generativo":
+              raise SystemExit("No hay generación; modo="+str(result.get("mode"))+"; motivo="+str(result.get("reason")))
+          sources=result.get("sources",[])
+          answer=result.get("answer","")
+          cites=re.findall(r"\[(\d+)\]",answer)
+          assert sources and cites and all(1<=int(c)<=len(sources) for c in cites), "Referencias no válidas"
+          assert all(s.get("links") for s in sources), "Faltan enlaces"
+          print("Generación efectiva verificada: mode=generativo; referencias:", cites)
+          print("Respuesta de prueba:", answer)
+          PY
