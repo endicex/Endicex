@@ -28,6 +28,30 @@
     {
       "question": "¿Cuál es la capital de Francia?",
       "expected_document": null
+    },
+    {
+      "question": "¿Por qué se ponderan las componentes financieras mediante la raíz cuadrada de dos y qué implicaciones tiene esta decisión metodológica?",
+      "expected_document": "m-fin"
+    },
+    {
+      "question": "¿Qué es ENDICEX?",
+      "expected_document": "m-limits"
+    },
+    {
+      "question": "¿Cuál es el motivo de dividir PCF1 y PCF2 por sqrt(2)?",
+      "expected_document": "m-fin"
+    },
+    {
+      "question": "¿Para qué se aplica una ponderación a las componentes financieras?",
+      "expected_document": "m-fin"
+    },
+    {
+      "question": "¿Qué tiempo hace en Madrid?",
+      "expected_document": null
+    },
+    {
+      "question": "hola",
+      "expected_document": null
     }
   ]
 }

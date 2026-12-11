@@ -48,3 +48,7 @@ node 06_asistente/test-retrieval.mjs
 ```
 
 Publicar corpus regenerado y volver a desplegar Worker para mantener sincronía. No añadir Excel con registros individuales.
+
+## Mejora de recuperación v1.3
+
+Se normalizan variantes morfológicas y expresiones de raíz de dos, se reducen falsos negativos en preguntas largas y se reconocen saludos localmente sin consumo de IA. La activación de la IA sigue requiriendo marcar la casilla de consentimiento. La consulta generativa se verifica en servidor, incluso cuando el buscador local no encuentra coincidencias. Se conservan las restricciones de dominio y cuota.
