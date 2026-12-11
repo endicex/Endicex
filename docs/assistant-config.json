@@ -1,4 +1,4 @@
 {
   "endpoint": "https://endicex.endicex2026.workers.dev/api/ask",
-  "note": "URL pública comunicada por el titular. Generación desactivada hasta verificar plan Free, despliegue y bindings."
+  "note": "Worker dinámico endicex; conexión generativa sujeta a Workers Free, a bindings operativos y verificación de /api/health."
 }

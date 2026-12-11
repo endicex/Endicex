@@ -1,45 +1,42 @@
-# ENDICEX AI · Asistente híbrido v1.0
+# ENDICEX AI · Asistente híbrido v1.2
 
-**Estado:** recuperación documental estática preparada para GitHub Pages; conexión generativa no desplegada ni activada. Endpoint público comunicado por el titular: `https://endicex.endicex2026.workers.dev/api/ask`. El código mantiene AI_ENABLED=false hasta confirmación del plan Free. No se ha verificado el despliegue privado de Cloudflare.
+**Configuración de despliegue:** el fichero [wrangler.json](../wrangler.json) de la raíz apunta expresamente a `06_asistente/worker.mjs`, evitando la detección automática de un sitio exclusivamente estático. El fichero de esta carpeta es equivalente, con rutas relativas adaptadas. Ambos conservan la web estática de docs y envían /api/* al Worker primero. No modificar uno sin sincronizar el otro. La web principal sigue en GitHub Pages.
 
-[Web](https://endicex.github.io/Endicex/#endicex-ai) · [FAQ](../FAQ_ENDICEX.md) · [Metadatos](../05_metadatos/)
+[Web principal](https://endicex.github.io/Endicex/#endicex-ai) · [Estado del Worker](https://endicex.endicex2026.workers.dev/api/health) · [FAQ](../FAQ_ENDICEX.md) · [Metadatos](../05_metadatos/)
 
-## Arquitectura
+## Despliegue automático
 
-76 documentos (17 FAQ, 53 fichas, 6 notas metodológicas) sin registros individuales de entidades. Recuperación léxica ponderada con normalización del español, sinónimos y umbral de coincidencia. No usa embeddings. La interfaz incluye referencias, caché temporal en memoria (hasta 20 respuestas generativas), consentimiento y respaldo local. El Worker recupera las fuentes en el servidor y usa Workers AI; el control de formato de citas no certifica la fidelidad factual de la respuesta.
+La cuenta titular debe permanecer en **Workers Free**. No pasar a Paid. En Workers Builds, si la configuración anterior sigue desplegando exclusivamente archivos estáticos, ajustar:
 
-## Activación en Cloudflare Free
+| Parámetro | Valor |
+|---|---|
+| Production branch | main |
+| Root directory | raíz del repositorio (vacío o / según interfaz) |
+| Build command | vacío |
+| Deploy command | npx wrangler deploy --config wrangler.json |
 
-Requiere que el titular cree o use una cuenta Cloudflare y confirme que permanece en **Workers Free**. No pasar a Paid. La cuota Workers AI es compartida por cuenta: [10.000 Neurons al día](https://developers.cloudflare.com/workers-ai/platform/pricing/), reinicio 00:00 UTC. El exceso en Free se rechaza; también aplican los límites de Workers y Durable Objects. Confirmar disponibilidad del [modelo Mistral Small 3.1](https://developers.cloudflare.com/workers-ai/models/mistral-small-3.1-24b-instruct/) en la cuenta. Llama 3.1 8B FP8 está marcado como obsoleto desde 20/11/2026.
+Alternativa: Root directory = 06_asistente, mismo deploy command. No usar un comando que solo suba assets sin ejecutar el archivo de entrada. La configuración raíz declara explícitamente main, bindings AI y QUOTA, migración SQLite, assets y run_worker_first. El modelo está habilitado en el código; solo podrá ejecutar IA si los bindings y el limitador están operativos.
 
-Desde un equipo con Git, Node.js y npm:
+## Seguridad y coste
+
+- La clave HMAC diaria del limitador se genera mediante crypto.getRandomValues en el Durable Object SQLite; no se necesita configurar RATE_LIMIT_SECRET manualmente. El Worker pasa la IP de conexión de Cloudflare al Durable Object interno, que obtiene un identificador diario HMAC y no persiste la IP en claro. La clave y contadores de días anteriores se eliminan mediante alarma o consulta posterior. No es anonimización; el proveedor puede tener registros propios.
+- 60 intentos generativos diarios globales, 8 por conexión (IP) y separación mínima de 10 segundos; cada intento reservado cuenta aunque falle. No equivalen a Neurons; la cuota del proveedor puede agotarse antes. Límites máximos configurables acotados a 100 y 20. Pregunta máx. 600 caracteres, cuerpo 4096 bytes, contexto 4100 caracteres, salida 400 tokens. Si falla el control de cuotas, no se invoca el modelo.
+- [Workers AI Free](https://developers.cloudflare.com/workers-ai/platform/pricing/): 10.000 Neurons al día por cuenta, reinicio UTC; el exceso en Free se rechaza. Si se cambia a Paid, no se garantiza coste cero. También aplican los límites de Workers y Durable Objects. Sin OpenAI API ni embeddings de pago.
+- CORS permite la web oficial; el acceso mismo origen en el dominio del Worker también está permitido. No es autenticación ni una garantía absoluta contra abuso; valorar Turnstile si hay abuso. No introducir datos personales ni información reservada. No se guarda la pregunta en el backend de la aplicación. Caché generativa solo en memoria del navegador.
+- 76 documentos de referencia sin registros individuales de entidades. Recuperación léxica ponderada con sinónimos (no embeddings). No se permite extrapolar, identificar entidades o emitir juicios fiscalizadores. Enlaces obtenidos de fuentes, no del LLM; validación sintáctica de citas, no de fidelidad factual.
+
+## Verificación
+
+1. Abrir la ruta /api/health: debe mostrar service ENDICEX AI, version 1.2, mode ready, ai_binding true, quota_binding true y rate_limit_configured true. Es una comprobación de configuración, no de generación ni facturación.
+2. En la web oficial, activar voluntariamente «Usar IA generativa» y preguntar libremente, por ejemplo «¿Por qué se eligió K=5 si K=6 tenía mayor silueta?».
+3. La respuesta debe mostrar «Respuesta generativa · verificar fuentes» y las referencias numeradas. Si no hay evidencia suficiente, cuota o conexión, el modo documental sigue disponible.
+4. Prueba directa (una consulta consume cuota gratuita si el modelo está disponible):
 
 ```bash
-git clone https://github.com/endicex/Endicex.git
-cd Endicex
-node 06_asistente/test-retrieval.mjs
-cd 06_asistente
-npx wrangler login
-npx wrangler deploy --config wrangler.json
-npx wrangler secret put RATE_LIMIT_SECRET --config wrangler.json
+curl -X POST 'https://endicex.endicex2026.workers.dev/api/ask' -H 'Origin: https://endicex.github.io' -H 'Content-Type: application/json' -d '{"question":"¿Cómo se ha calculado el PCA financiero?"}'
 ```
 
-Introducir un secreto aleatorio privado de al menos 32 caracteres generado con un gestor de contraseñas; no subirlo a GitHub ni compartirlo por chat. El primer despliegue mantiene AI_ENABLED=false. Confirmar cuenta Free y bindings AI y QUOTA. Editar `wrangler.json` poniendo AI_ENABLED en "true" y volver a desplegar. La URL real aparecerá en Wrangler o el panel. No hace falta API de OpenAI.
-
-Prueba (sustituir WORKER_REAL por su URL HTTPS):
-
-```bash
-curl -X POST "WORKER_REAL/api/ask" -H 'Origin: https://endicex.github.io' -H 'Content-Type: application/json' -d '{"question":"¿Cómo se ha calculado el PCA financiero?"}'
-```
-
-Verificar mode=generativo, citas [1]–[3], fuentes reales y respuesta científicamente correcta. Si falla, revisar bindings, secreto, cuota y modelo. Probar también límites, errores de red, preguntas fuera de alcance y prompt injection. Publicar en main `docs/assistant-config.json` con endpoint igual a URL real + /api/ask. La generación requiere consentimiento del visitante. Si no consiente, usa el modo documental. Para desactivar, vaciar endpoint y poner AI_ENABLED=false.
-
-## Límites, privacidad y coste
-
-- 60 intentos generativos diarios globales, 8 por conexión (IP) y separación mínima de 10 segundos; cada intento reservado cuenta aunque falle. No equivalen a Neurons; la cuota del proveedor puede agotarse antes. Configuración de límites acotada a 100 y 20 respectivamente. Pregunta máx. 600 caracteres, cuerpo 4096 bytes, contexto 4100 caracteres, salida 400 tokens.
-- El modo documental no consume IA; no hay embeddings de pago. Si se agota una cuota o falla el modelo, se muestran documentos. **Si se cambia a Paid, no se garantiza coste cero.** Confirmar plan y consumo.
-- IP transformada mediante HMAC con secreto y fecha UTC. No se guarda IP en claro ni pregunta en el backend de la aplicación. Contadores eliminados al cambiar de día mediante alarma o consulta posterior. No es anonimización. El proveedor puede tener registros y condiciones propios. Revisar privacidad antes del uso público. CORS no autentica; ante abuso evaluar Turnstile. Caché en memoria del navegador, eliminada al limpiar o recargar.
-- No se añaden registros individuales al corpus. No identificar entidades concretas ni extrapolar. Enlaces obtenidos de fuentes, no del LLM. Revisión humana y evaluación de respuestas reales pendientes.
+La respuesta debe tener mode generativo, citas válidas y fuentes reales; revisar contenido científicamente. Las pruebas de recuperación no certifican el funcionamiento real del modelo. El plan debe comprobarse en el panel del titular.
 
 ## Actualización
 
@@ -50,8 +47,4 @@ node 06_asistente/build-corpus.mjs
 node 06_asistente/test-retrieval.mjs
 ```
 
-Publicar corpus regenerado. Si el Worker está activo, redesplegarlo para mantener sincronía. No añadir Excel con registros individuales.
-
-## Conexión del titular
-
-El nombre de Worker en `wrangler.json` es `endicex`, para corresponder a la URL comunicada. Si Cloudflare está conectado a GitHub, verificar que el último despliegue de main es correcto, con directorio `06_asistente`. La ruta pública [estado del servicio](https://endicex.endicex2026.workers.dev/api/health) no ejecuta el modelo; devuelve indicadores de configuración (sin secretos). No certifica el plan de facturación. Confirmar Workers Free antes de activar AI_ENABLED; después comprobar una consulta generativa real. El modo documental local sigue disponible incluso si Cloudflare falla.
+Publicar corpus regenerado y volver a desplegar Worker para mantener sincronía. No añadir Excel con registros individuales.
