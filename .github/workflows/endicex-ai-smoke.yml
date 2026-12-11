@@ -16,7 +16,7 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-          import json, urllib.request, time, re
+          import json, urllib.request, time, re, subprocess, tempfile, pathlib
           root = "https://endicex.endicex2026.workers.dev"
           site = "https://endicex.github.io/Endicex/"
           origin = "https://endicex.github.io"
@@ -38,10 +38,29 @@ jobs:
                   time.sleep(12)
           else:
               raise SystemExit("No se ha podido confirmar despliegue dinámico y web; no se ha consumido IA.")
-          req=urllib.request.Request(root+"/api/ask",data=json.dumps({"question":"¿Cómo se ha calculado el PCA financiero?"}).encode(),headers={"Content-Type":"application/json","Origin":origin},method="POST")
-          with urllib.request.urlopen(req,timeout=60) as r:
-              assert r.headers.get("Access-Control-Allow-Origin")==origin, "CORS incorrecto"
-              result=json.load(r)
+          with tempfile.TemporaryDirectory() as tmp:
+              def request(method, payload=None):
+                  body=pathlib.Path(tmp)/"body"
+                  headers=pathlib.Path(tmp)/"headers"
+                  args=["curl","--silent","--show-error","--max-time","60","--request",method,"--header","Origin: "+origin,"--header","User-Agent: ENDICEX-AI-smoke/1.2","--dump-header",str(headers),"--output",str(body),"--write-out","%{http_code}",root+"/api/ask"]
+                  if method=="OPTIONS":
+                      args.extend(["--header","Access-Control-Request-Method: POST","--header","Access-Control-Request-Headers: content-type"])
+                  else:
+                      args.extend(["--header","Content-Type: application/json","--data-binary",json.dumps(payload,ensure_ascii=False)])
+                  status=int(subprocess.check_output(args,text=True))
+                  content=body.read_text(errors="replace") if body.exists() else ""
+                  hdr=headers.read_text(errors="replace") if headers.exists() else ""
+                  print(method,"HTTP",status)
+                  if status not in (200,204):
+                      print("Respuesta de error:",content[:1000])
+                      print("Cabeceras relevantes:", "\n".join(l for l in hdr.splitlines() if l.lower().startswith(("content-type:","server:","cf-ray:","access-control-allow-origin:","location:"))))
+                  return status,content,hdr
+              status,content,hdr=request("OPTIONS")
+              assert status==204 and ("access-control-allow-origin: "+origin).lower() in hdr.lower(), "Preflight CORS incorrecto"
+              status,content,hdr=request("POST",{"question":"¿Cómo se ha calculado el PCA financiero?"})
+              assert status==200, "POST rechazado"
+              assert ("access-control-allow-origin: "+origin).lower() in hdr.lower(), "CORS incorrecto"
+              result=json.loads(content)
           if result.get("mode") != "generativo":
               raise SystemExit("No hay generación; modo="+str(result.get("mode"))+"; motivo="+str(result.get("reason")))
           sources=result.get("sources",[])
