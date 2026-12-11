@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/endicex-ai-smoke.yml'
+      - '06_asistente/**'
+      - 'docs/assistant*'
+      - 'docs/index.html'
+      - 'wrangler.json'
 permissions:
   contents: read
 jobs:
@@ -12,6 +16,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 7
     steps:
+      - uses: actions/checkout@v4
+      - name: Pruebas locales de recuperación y conversación
+        run: |
+          node 06_asistente/test-retrieval.mjs
+          node 06_asistente/test-conversation.mjs
+          node --check 06_asistente/worker.mjs
+          node --check docs/assistant.mjs
       - name: Verificar despliegue y una consulta generativa
         shell: bash
         run: |
@@ -28,7 +39,7 @@ jobs:
                   health = json.loads(get(root+"/api/health"))
                   config = json.loads(get(site+"assistant-config.json"))
                   page = get(site).decode()
-                  if health.get("version") == "2.0" and health.get("mode") == "ready" and all(health.get(k) is True for k in ("ai_binding","quota_binding","rate_limit_configured")) and config.get("endpoint") == root+"/api/ask" and "assistant.mjs?v=2.0" in page:
+                  if health.get("version") == "2.1" and health.get("mode") == "ready" and all(health.get(k) is True for k in ("ai_binding","quota_binding","rate_limit_configured")) and config.get("endpoint") == root+"/api/ask" and "assistant.mjs?v=2.1" in page:
                       print("Configuración pública comprobada:", json.dumps(health))
                       break
                   print("Configuración aún no lista:", json.dumps(health))
@@ -67,6 +78,12 @@ jobs:
               status,content,hdr=request("POST",{"question":"¿Puedes ampliarlo con más detalle?","previous_question":"¿Cómo se ha calculado el PCA financiero?"})
               assert status==200, "Seguimiento rechazado"
               result=json.loads(content)
+              time.sleep(11)
+              status,general_content,hdr=request("POST",{"question":"¿Qué es el teorema de Bayes?"})
+              assert status==200, "Orientación general rechazada"
+              general=json.loads(general_content)
+              assert general.get("mode")=="generativo" and general.get("scope")=="general" and not general.get("sources"), "Orientación general no verificada: "+str(general.get("reason"))
+              print("Orientación general verificada:",general.get("answer"))
           if result.get("mode") != "generativo":
               raise SystemExit("No hay generación; modo="+str(result.get("mode"))+"; motivo="+str(result.get("reason")))
           sources=result.get("sources",[])
