@@ -10,7 +10,7 @@ permissions:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 7
     steps:
       - name: Verificar despliegue y una consulta generativa
         shell: bash
@@ -21,20 +21,20 @@ jobs:
           site = "https://endicex.github.io/Endicex/"
           origin = "https://endicex.github.io"
           def get(url):
-              with urllib.request.urlopen(urllib.request.Request(url,headers={"Cache-Control":"no-cache","User-Agent":"ENDICEX-AI-smoke/1.2"}),timeout=10) as r:
+              with urllib.request.urlopen(urllib.request.Request(url,headers={"Cache-Control":"no-cache","User-Agent":"ENDICEX-AI-smoke/2.0"}),timeout=10) as r:
                   return r.read()
-          for attempt in range(8):
+          for attempt in range(12):
               try:
                   health = json.loads(get(root+"/api/health"))
                   config = json.loads(get(site+"assistant-config.json"))
                   page = get(site).decode()
-                  if health.get("version") == "1.2" and health.get("mode") == "ready" and all(health.get(k) is True for k in ("ai_binding","quota_binding","rate_limit_configured")) and config.get("endpoint") == root+"/api/ask" and "assistant.mjs?v=1.2" in page:
+                  if health.get("version") == "2.0" and health.get("mode") == "ready" and all(health.get(k) is True for k in ("ai_binding","quota_binding","rate_limit_configured")) and config.get("endpoint") == root+"/api/ask" and "assistant.mjs?v=2.0" in page:
                       print("Configuración pública comprobada:", json.dumps(health))
                       break
                   print("Configuración aún no lista:", json.dumps(health))
               except Exception as e:
                   print("Comprobación de acceso:", type(e).__name__, str(e))
-              if attempt < 7:
+              if attempt < 11:
                   time.sleep(12)
           else:
               raise SystemExit("No se ha podido confirmar despliegue dinámico y web; no se ha consumido IA.")
@@ -42,7 +42,7 @@ jobs:
               def request(method, payload=None):
                   body=pathlib.Path(tmp)/"body"
                   headers=pathlib.Path(tmp)/"headers"
-                  args=["curl","--silent","--show-error","--max-time","60","--request",method,"--header","Origin: "+origin,"--header","User-Agent: ENDICEX-AI-smoke/1.2","--dump-header",str(headers),"--output",str(body),"--write-out","%{http_code}",root+"/api/ask"]
+                  args=["curl","--silent","--show-error","--max-time","60","--request",method,"--header","Origin: "+origin,"--header","User-Agent: ENDICEX-AI-smoke/2.0","--dump-header",str(headers),"--output",str(body),"--write-out","%{http_code}",root+"/api/ask"]
                   if method=="OPTIONS":
                       args.extend(["--header","Access-Control-Request-Method: POST","--header","Access-Control-Request-Headers: content-type"])
                   else:
@@ -60,6 +60,12 @@ jobs:
               status,content,hdr=request("POST",{"question":"¿Cómo se ha calculado el PCA financiero?"})
               assert status==200, "POST rechazado"
               assert ("access-control-allow-origin: "+origin).lower() in hdr.lower(), "CORS incorrecto"
+              result=json.loads(content)
+              assert result.get("mode")=="generativo", "Primera respuesta no generativa: "+str(result.get("reason"))
+              assert result.get("model")=="@cf/mistralai/mistral-small-3.1-24b-instruct", "Modelo inesperado"
+              time.sleep(11)
+              status,content,hdr=request("POST",{"question":"¿Puedes ampliarlo con más detalle?","previous_question":"¿Cómo se ha calculado el PCA financiero?"})
+              assert status==200, "Seguimiento rechazado"
               result=json.loads(content)
           if result.get("mode") != "generativo":
               raise SystemExit("No hay generación; modo="+str(result.get("mode"))+"; motivo="+str(result.get("reason")))

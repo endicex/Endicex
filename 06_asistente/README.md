@@ -1,4 +1,4 @@
-# ENDICEX AI · Asistente híbrido v1.2
+# ENDICEX AI · Asistente conversacional v2.0
 
 **Configuración de despliegue:** el fichero [wrangler.json](../wrangler.json) de la raíz apunta expresamente a `06_asistente/worker.mjs`, evitando la detección automática de un sitio exclusivamente estático. El fichero de esta carpeta es equivalente, con rutas relativas adaptadas. Ambos conservan la web estática de docs y envían /api/* al Worker primero. No modificar uno sin sincronizar el otro. La web principal sigue en GitHub Pages.
 
@@ -27,7 +27,7 @@ Alternativa: Root directory = 06_asistente, mismo deploy command. No usar un com
 
 ## Verificación
 
-1. Abrir la ruta /api/health: debe mostrar service ENDICEX AI, version 1.2, mode ready, ai_binding true, quota_binding true y rate_limit_configured true. Es una comprobación de configuración, no de generación ni facturación.
+1. Abrir la ruta /api/health: debe mostrar service ENDICEX AI, version 2.0, mode ready, ai_binding true, quota_binding true y rate_limit_configured true. Es una comprobación de configuración, no de generación ni facturación.
 2. En la web oficial, activar voluntariamente «Usar IA generativa» y preguntar libremente, por ejemplo «¿Por qué se eligió K=5 si K=6 tenía mayor silueta?».
 3. La respuesta debe mostrar «Respuesta generativa · verificar fuentes» y las referencias numeradas. Si no hay evidencia suficiente, cuota o conexión, el modo documental sigue disponible.
 4. Prueba directa (una consulta consume cuota gratuita si el modelo está disponible):
@@ -52,3 +52,7 @@ Publicar corpus regenerado y volver a desplegar Worker para mantener sincronía.
 ## Mejora de recuperación v1.3
 
 Se normalizan variantes morfológicas y expresiones de raíz de dos, se reducen falsos negativos en preguntas largas y se reconocen saludos localmente sin consumo de IA. La activación de la IA sigue requiriendo marcar la casilla de consentimiento. La consulta generativa se verifica en servidor, incluso cuando el buscador local no encuentra coincidencias. Se conservan las restricciones de dominio y cuota.
+
+## Interfaz conversacional 2.0
+
+El asistente muestra el modelo devuelto por /api/health, el modo activo y la procedencia de cada respuesta. El historial y la caché permanecen en memoria del navegador; recargar o Nueva conversación los elimina. El modo generativo requiere consentimiento explícito; en consultas de seguimiento se transmite la pregunta temática anterior (máximo 600 caracteres), nunca respuestas previas del modelo como evidencia. La recuperación de contexto reconoce referencias explícitas y preguntas breves dependientes; una consulta independiente inicia un nuevo tema. No es memoria conversacional ilimitada. Se mantienen los límites originales y las referencias recuperadas por el servidor. La prueba pública realiza dos consultas separadas al menos 11 segundos; no aumenta los límites.

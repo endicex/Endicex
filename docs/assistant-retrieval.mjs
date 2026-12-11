@@ -17,3 +17,13 @@ export function greeting(question){const q=normalize(question);return /^(hola|ho
 export function documentary(hits,reason='documental'){return {mode:'documental',reason,answer:hits.length?'Documentación relacionada recuperada del repositorio. Revisa los fragmentos y sus fuentes; no se ha generado una respuesta con IA.':'No se ha encontrado documentación suficientemente relacionada con tu pregunta. Prueba con un indicador, notebook o término metodológico de ENDICEX.',sources:hits.map((d,i)=>({n:i+1,id:d.id,title:d.title,text:d.text,links:d.links}))};}
 export function contextFor(hits){return hits.map((d,i)=>'['+(i+1)+'] '+d.title+'\n'+d.text.slice(0,1250)).join('\n\n').slice(0,4100);}
 export function validateAnswer(answer,hits){if(typeof answer!=='string'||!answer.trim()||answer.length>5000)return false;const cites=[...answer.matchAll(/\[(\d+)\]/g)].map(m=>Number(m[1]));return cites.length>0&&cites.every(n=>n>=1&&n<=hits.length)&&!/\bhttps?:\/\/|<script\b/i.test(answer);}
+
+/* Carry the preceding topic only for dependent follow-ups. Prior model output is not evidence. */
+export function resolveConversation(question,previous=''){
+ const q=String(question||'').trim().slice(0,600),p=String(previous||'').trim().slice(0,600),n=normalize(q);
+ const explicit=/^(?:y\s+)?(?:por que|para que|como|que|cual|cuales|puedes|podrias|explica|explicame|amplia|desarrolla|profundiza|dame|pon|muestra|resumelo|resumela|resume)\b/.test(n);
+ const dependent=/\b(?:eso|esto|ello|esa|ese|esas|esos|dicho|dicha|dichos|dichas|anterior|anteriores|lo anterior|al respecto|explicarlo|explicarla|interpretarlo|interpretarla|calcularlo|calcularla|aplicarlo|aplicarla|ampliarlo|ampliarla|desarrollarlo|desarrollarla|resumelo|resumela|sus implicaciones|sus limitaciones)\b/.test(n);
+ const short=/^(?:y\s+)?(?:por que|para que|como|que significa|que implica|como se interpreta|como se calcula|que implicaciones tiene|que limitaciones tiene|puedes dar un ejemplo|dame un ejemplo|pon un ejemplo|puedes ampliar|puedes explicarlo|explicamelo|amplia|profundiza|mas detalles|en que sentido)$/.test(n);
+ const follow=!!p&&!greeting(q)&&(short||(explicit&&dependent));
+ return {question:q,previous:follow?p:'',query:follow?p+' '+q:q,followUp:follow};
+}
